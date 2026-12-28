@@ -1,0 +1,123 @@
+% Standalone technical supplement. Compile twice with XeLaTeX.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{145763}
+\usepackage[colorlinks,urlcolor=ink,pdfauthor={Adam Anthony Rogers},pdftitle={Technical Supplement to Must light set the speed limit for information?}]{hyperref}
+\newcommand{\paperdate}{Published 28 December 2026}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink} QUOTIENS RESEARCH SERIES}\rhead{\small Adam Anthony Rogers}\rfoot{\small\thepage}\lfoot{\small Technical supplement \quad \paperdate}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par{\bfseries\color{ink}#1\par}}
+\newcommand{\pg}[1]{\newpage\pdfbookmark[1]{#1}{base.\thepage}\sect{#1}}
+\raggedbottom
+\renewcommand{\thepage}{S\arabic{page}}
+\begin{document}\thispagestyle{empty}
+\lefthyphenmin=3\righthyphenmin=3
+\pdfbookmark[0]{Technical supplement}{intro}
+{\color{ink}\sffamily\bfseries QUOTIENS RESEARCH SERIES \hfill TECHNICAL SUPPLEMENT}
+\vspace{12mm}
+
+{\fontsize{28}{32}\selectfont\bfseries\color{ink}Must light set the\\speed limit for information?\par}
+{\large\color{ink}\itshape A Silly Toy and a Serious Question\par}
+\medskip
+{\large\bfseries Adam Anthony Rogers}\par Swanson Reed, Fort Worth, Texas, USA\par{\color{ink}\sffamily\small \paperdate \quad / \quad \textcopyright\ 2026 Adam Anthony Rogers}
+\sect{Three checks on the interpretation}
+\sub{A. How sharp is the error guarantee?}
+Page S2 gives upper and lower bounds on the worst error for a fixed set of readings. It also gives an exact regime in which a larger error allowance has no further effect. This explains why matching the sharp amplification of an entire band need not settle questions about a particular noisy record.
+
+\sub{B. What can an unobserved initial state do?}
+Page S3 calculates the first term through which an initial quadrupole changes the scalar signal. Two projected models have the same second spatial moment even though the leading shells arrive at different times.
+
+\sub{C. Can a faster arrival escape a detector?}
+Page S4 checks the direct term of the receiver calculation by integrating over both balls. It separates the quadrature test from the analytic bound on repeated exchanges and explains which probability is conditional on the noise assumption.
+
+\sect{Reproduction}
+The equation numbers refer to the main paper. Run \texttt{python reproduce.py} from the extracted replication archive after installing the dependencies listed there. The four programs check the mathematical examples. There are no experimental observations. The main paper records the author contributions, interests and use of AI.
+
+\vfill
+{\small\color{ink}Paper DOI \href{https://doi.org/10.5281/zenodo.25730568}{10.5281/zenodo.25730568}\par}
+\medskip
+{\small\color{ink}The record criterion is given in A. A. Rogers, \emph{Principles of Recorded Analysis}, third edition, Quotiens Press (2026), Vol. I. \href{https://doi.org/10.5281/zenodo.25706431}{10.5281/zenodo.25706431}.\par}
+\pg{A. Error at a fixed measurement precision}
+Let $X$ be one of the finite designs in Section 5.1 or the full band $[0,Z]$. All models have $F(0)=1$, at most $N\ge1$ resonances and squared resonance frequencies in $(Z,P]$. Define $A=F(\infty)$ by the rational limit and put
+\[
+ x_m=\max X,\qquad b_X=\frac{x_m}{P-x_m},\qquad H_X=\mathcal L(X).
+\]
+We assume deterministic value errors bounded by $\varepsilon$ and exact static calibration.
+\sub{A finite-error bound}
+For every $\varepsilon\ge0$, the minimax error in (7c) satisfies
+\[
+ \boxed{\min\!\left\{\frac12,\frac{\varepsilon}{b_X}\right\}
+ \ \le\ E_X(\varepsilon)\ \le\
+ \min\!\left\{\frac12,H_X\varepsilon\right\}.}
+\]
+For the upper bound, admissible targets lie in $(0,1]$. Two models fitting the same record have target separation at most $2H_X\varepsilon$. The midpoint of the two ends of the feasible range therefore has the stated guarantee, whether or not either end is attained.
+
+For the lower bound choose the admissible constant response $F_1=1$ and the single-pole response
+\[
+ F_a(x)=a+\frac{(1-a)P}{P-x},\qquad 0<a<1 .
+\]
+Their target separation is $1-a$ and their maximum difference on $X$ is $(1-a)b_X$. If $(1-a)b_X\le2\varepsilon$, the record $(F_1+F_a)/2$ is compatible with both. Every estimate at that record errs by at least $(1-a)/2$ on one of them. Take the supremum of these separations, using the trivial zero bound at $\varepsilon=0$.
+
+\sub{When the range alone is sharp}
+For $\varepsilon\ge b_X/2$ the two bounds coincide at $1/2$. In particular, when $Z=1$, $P=2$ and $1\in X$, the saturation value is reached by $\varepsilon=1/2$. This gives a sufficient threshold. It makes no claim that saturation starts there.
+
+For two resonances the optimal design has $H_X\simeq462.264$ while equal spacing gives $839$. The ratio of their minimax errors tends to $462.264\ldots/839$ as $\varepsilon$ tends to zero by (7c) and the perturbation argument. For $\varepsilon\ge1/2$ the ratio is one. A fixed percentage reduction cannot describe every noise level.
+
+\pg{B. The initial quadrupole and the leading shell}
+Consider a nonzero spatial Fourier mode directed along the third axis, and write $\tau=V|k|t$. In the scalar, longitudinal dipole and axial quadrupole basis of Section 9 the larger model has free propagator $\exp(-i\tau H)$ with
+\[
+ H=\begin{pmatrix}
+ 0&1/\sqrt3&0\\
+ 1/\sqrt3&0&2/\sqrt{15}\\
+ 0&2/\sqrt{15}&0
+ \end{pmatrix}.
+\]
+The smaller model uses the leading two-by-two submatrix.
+
+\sub{Why all radial initial conditions matter}
+For unit quadrupole input and zero initial scalar and dipole, the scalar output is the $(1,3)$ entry of the propagator. Since $H_{13}=0$ and $(H^2)_{13}=2/(3\sqrt5)$, the expansion begins with
+\[
+ [\exp(-i\tau H)]_{13}=-\frac{\tau^2}{3\sqrt5}+O(\tau^4).
+\]
+Odd powers have zero $(1,3)$ entry because each multiplication switches between the middle coordinate and its complement. Thus a pre-existing radial disturbance can drive the scalar in the absence of an electrical source. The zero-input control in A1 requires the whole radial state and its associated memory to start at zero. The coupling between the scalar and dipole remains $V/\sqrt3$ in both systems.
+
+\sub{The same second moment with different front speeds}
+For each block $H^3=w^2H$, with $w^2=1/3$ or $3/5$, respectively. The orthogonal projector onto the moving subspace is $H^2/w^2$. Its scalar diagonal entry is $a=1/(3w^2)$. Therefore the scalar Fourier response is
+\[
+ \widehat C(k,t)=1-a+a\cos(wV|k|t)
+ =1-\frac{V^2t^2}{6}|k|^2+O(|k|^4)
+\]
+at fixed $t$. Both responses have distributional spatial second moment
+$-\Delta_k\widehat C(0,t)=V^2t^2$ in three dimensions. This moment is defined by the signed shell distribution. It is not a variance of detector outcomes.
+
+The two moving weights are $1$ and $5/9$. The latter is smaller, but its leading shell moves faster. A single second moment therefore cannot distinguish the two fronts. The script \texttt{receiver.py} checks these identities with exact arithmetic.
+
+\pg{C. An independent check of the receiver integral}
+Take the positive input in A2. Write $a,b$ for the shifted source times and $g_D$ for the shifted detector ramp. Let $r$ be the distance between two independent points, one uniform in each ball. If the moving weight is $a_m$ and its speed is $v$, the order-two term in (17) becomes
+\[
+ Y_2=-\frac{\gamma a_m\mathcal V}{4\pi v^2}
+ \mathbb E\!\left[\frac{g_D(a+r/v)-g_D(b+r/v)}{r}\right].
+\]
+Here $\mathcal V=4\pi R^3/3$. The expectation is just a normalised spatial integral. The two unit-norm indicators together contribute a factor $1/\mathcal V$, leaving one volume after the two integrations. Stationary terms vanish across disjoint balls.
+
+\sub{Direct quadrature}
+For each point, use scaled radius $u\in[0,1]$ and polar cosine $\mu\in[-1,1]$ with weights $3u^2\,du$ and $d\mu/2$. Axial symmetry leaves a single uniform azimuthal difference. The calculation uses $m$ Gauss--Legendre points for each of the four radial and polar variables and $2m$ midpoint angles. It evaluates the two ramp values at every distance, without substituting the mean-value formula for $1/r$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$m$ & Weighted pairs & $\mathcal H_1$ relative error & $\mathcal H_2$ response\\
+\midrule
+4 & 2\,048 & $<10^{-12}$ & $0$\\
+8 & 65\,536 & $<10^{-12}$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row covers the nine pairs of shifts in $\{-0.01,0,0.01\}^2$. The reference value in $\mathcal H_1$ is $-10^{-9}$. The error column measures the discrepancy in the computed direct term. The analytic gate inequalities apply to all shifts in the stated intervals.
+
+\sub{What the probability means}
+Appendix A5 separately bounds all remaining exchanges in $\mathcal H_1$ by a relative error $\eta<2.772\times10^{-5}$. For centred independent Gaussian noise of standard deviation $10^{-9}$, the sharper unrounded $\eta$ there yields $0.84133803<p<0.84135146$. This is the chance of decoding an unknown fair bit under the specified model. In $\mathcal H_2$ the moving shell has already passed when the detector opens. The same receiver then guesses at chance. The separate known-input test in A5 asks which model is present.
+\end{document}

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the published Quotiens Research Series paper using the preferred citation."
+title: "Must light set the speed limit for information? — replication files"
+type: dataset
+authors:
+  - family-names: Rogers
+    given-names: Adam Anthony
+    affiliation: "Swanson Reed, Fort Worth, Texas, USA"
+version: "2"
+date-released: 2026-12-28
+license: CC-BY-4.0
+url: "https://zenodo.org/records/25730568"
+preferred-citation:
+  type: report
+  title: "Must light set the speed limit for information?"
+  authors:
+    - family-names: Rogers
+      given-names: Adam Anthony
+      affiliation: "Swanson Reed, Fort Worth, Texas, USA"
+  collection-title: "Quotiens Research Series"
+  institution:
+    name: "Quotiens Press"
+  year: 2026
+  month: 12
+  version: "2"
+  date-released: 2026-12-28
+  doi: "10.5281/zenodo.25730568"
+  url: "https://doi.org/10.5281/zenodo.25730568"

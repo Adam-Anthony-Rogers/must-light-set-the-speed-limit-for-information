@@ -1,0 +1,5 @@
+8bcaa8db1fd983df5c962a69087cb43e2a39bc0abfaa46c8e1b075bcadebfcb1  Must-Light-Set-the-Speed-Limit-for-Information.pdf
+edc4e31bb1afd8c16568e9468cf5a389bef9246d6fa2631a28aa0159797c2752  Technical-Supplement.pdf
+125eaac55cf38db038ae9d748e428c418735faa183a9bae81618b936f6e16021  Must-Light-Set-the-Speed-Limit-for-Information.tex
+b157e64419c78eeafaf0b525ef5dd9058b887a380003cf82d29b4c472b82cc0c  Technical-Supplement.tex
+80f5cdbb632cdf5aa0ef80c2ab0754c24eebe1d6a24ac287e798525bafc8c27b  Replication-Files.zip

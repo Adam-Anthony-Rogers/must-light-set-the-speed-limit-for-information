@@ -1,0 +1,863 @@
+% Quotiens Research Series. Standalone source. Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz,fancyhdr}
+\usepackage{lmodern}
+\renewcommand{\sfdefault}{lmss}
+\usepackage{microtype}
+\usepackage[unicode,colorlinks=true,bookmarksopen=false]{hyperref}
+\definecolor{ink}{HTML}{153148}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{copper}{HTML}{AD4B25}
+\definecolor{slate}{HTML}{455E70}
+\definecolor{wash}{HTML}{EBF5F3}
+\definecolor{line}{HTML}{BDD1D2}
+\colorlet{mist}{wash}
+\colorlet{rose}{wash}
+\colorlet{rust}{copper}
+\definecolor{blue}{HTML}{215C91}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Must light set the speed limit for information?},pdfauthor={Adam Anthony Rogers},pdfsubject={A Silly Toy and a Serious Question},pdfkeywords={Quotiens Research Series, Recorded Analysis, optical dispersion, signal fronts, optimal sampling}}
+\newcommand{\paperdate}{Published 28 December 2026}
+\newcommand{\running}{Mathematical physics}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}QUOTIENS RESEARCH SERIES}
+\fancyhead[R]{\sffamily\small\color{slate}\running}
+\fancyfoot[L]{\sffamily\small\color{slate}Adam Anthony Rogers\quad / \quad \paperdate}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\color{line}\hrule width \headwidth height .6pt}
+\setlength\parindent{0pt}\setlength\parskip{5.7pt}
+\setlength{\emergencystretch}{2.8em}
+\renewcommand{\arraystretch}{1.2}
+\linespread{1.08}\raggedbottom
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{pg\thepage}\noindent{\color{copper}\sffamily\bfseries\small #1\par}\vspace{2pt}{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\normalsize\color{ink}#2}}\par\endgroup}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\citebook}{\hyperlink{book}{[12]}}
+\newcommand{\src}[1]{\par\vfill{\small\color{slate}\noindent\textcolor{line}{\rule{\linewidth}{.65pt}}\par\smallskip\textsf{#1}\par}}
+\newcommand{\pageformat}[2]{\fontsize{#1}{#2}\selectfont\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{4pt}}
+% Match the series body type. Keep each proof with its section.
+\newcommand{\sectionlayout}{%
+  \pageformat{11.8}{13.6}\setlength{\parskip}{4pt}%
+  \ifcase\value{page}\or\or\pageformat{11.8}{14.6}%
+    \or\pageformat{11.8}{14.8}%
+    \or\pageformat{11.8}{14.2}%
+    \or\pageformat{11.8}{13.0}%
+    \or\or\or\or\or\pageformat{11.8}{14.2}%
+    \or\or\or\pageformat{11.8}{14.6}%
+    \or\or\pageformat{11.8}{14.2}%
+    \or\pageformat{11.8}{14.8}%
+    \or\or\pageformat{11.8}{13.3}%
+    \or\pageformat{11.8}{14.8}%
+    \or\pageformat{11.8}{13.0}%
+    \or\or\pageformat{11.8}{13.0}%
+  \fi}
+\newcommand{\pg}[2]{\clearpage\sectionlayout\HDSET\hd{#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\bit}{\sigma_b}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\C}{\mathcal C}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cl}{c_{\rm L}}
+
+\newcommand{\ct}{c_{\rm T}}
+\newcommand{\ey}{\mathbf e_y}
+\newcommand{\ex}{\mathbf e_x}
+\newcommand{\ez}{\mathbf e_z}
+\newcommand{\av}[1]{\langle #1\rangle_w}
+\newcommand{\rb}[1]{\textbf{\color{blue}#1}}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\cg}{c_\gamma}
+\newcommand{\vs}{v_s}
+\newcommand{\prj}{\mathsf P}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\vx}{\boldsymbol{x}}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\mn}{\mathsf M}
+\renewcommand{\ng}{\nabla}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\mk}{\mathsf H}
+\newcommand{\Om}{\mathcal V}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\cv}{c_{\mathrm{vac}}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.15em\makebox[2.15em][l]{\sffamily\bfseries\color{ink}[#1]}#2\par}
+\newcommand{\HDSET}{%
+  \ifnum\value{page}<10 \renewcommand{\running}{I\quad Optical records and signal fronts}%
+  \else\ifnum\value{page}<16 \renewcommand{\running}{II\quad Projected transport}%
+  \else\ifnum\value{page}<17 \renewcommand{\running}{III\quad Conclusions}%
+  \else\ifnum\value{page}<23 \renewcommand{\running}{A\quad The local receiver}%
+  \else\renewcommand{\running}{Research record and sources}\fi\fi\fi\fi
+}
+\begin{document}
+\lefthyphenmin=3\righthyphenmin=3
+\thispagestyle{empty}
+\pdfbookmark[0]{Must light set the speed limit for information?}{start}
+{\sffamily\bfseries\color{teal}QUOTIENS RESEARCH SERIES\hfill\small MATHEMATICAL PHYSICS\par}
+\vspace{5pt}{\color{teal}\hrule height 1.6pt}\vspace{22.39pt}
+{\sffamily\bfseries\color{ink}\fontsize{33}{37}\selectfont Must light set the\\speed limit for information?\par}
+\vspace{6pt}
+{\sffamily\color{teal}\fontsize{17}{21}\selectfont A Silly Toy and a Serious Question\par}
+\vspace{36.688pt}
+{\large\bfseries Adam Anthony Rogers}\par
+{\color{slate}Swanson Reed, Fort Worth, Texas, USA}\par\smallskip{\sffamily\small\color{teal}\paperdate\hfill Paper DOI \doi{10.5281/zenodo.25730568}}\par
+\vspace{13pt}
+\sub{Abstract}
+Can a measurement of light tell us how fast a message can travel? Two optical models agree on the low-frequency speed and the initial slope of the dispersion curve. Yet over the same distance a reference pulse arrives first in one model and last in the other. The difference lies in a high-frequency limit that the two measurements leave undetermined.
+
+With at most $N$ resonances, our lossless Maxwell model needs $2N+1$ exact conditions on squared slowness in the worst case, counting the static value. With one fewer, even deterministic adaptive sampling admits identical records with opposite arrival orders. For the static value and one further reading, we find the least spectral weight permitting a tie.
+
+With exact static calibration, a finite upper bound on squared resonance frequencies and uniform errors in measured values, we find the unique set of $2N$ positive samples that matches the whole band's sharp error multiplier for $A$, the inverse square of the front speed. For two resonances in our example, the multiplier falls from $839$ for equal spacing to $462.264$ at the optimal points. This comparison is sharp to first order as the error tends to zero.
+
+A separate toy model gives identical electrical records for two different speeds of a neutral field. A receiver with independent access to that field can sometimes read a bit before the model's light signal arrives. The model assumes a preferred time and a hypothetical channel. It gives no evidence that information travels faster than light in vacuum.
+\vfill
+{\color{line}\hrule}\smallskip
+{\small\color{slate}\sffamily Optical dispersion\quad / \quad Optimal sampling\quad / \quad Signal fronts\quad / \quad Recorded Analysis\par
+\textcopyright{} 2026 Adam Anthony Rogers\quad /\quad Quotiens Research Series\hfill Book DOI \doi{10.5281/zenodo.25706431}\par}
+
+\pg{01\quad MODEL AND OBSERVATIONS}{Which speed does dispersion reveal?}
+The front is the earliest edge of the retarded response that any allowed local drive can produce. It includes arbitrarily weak precursors. A receiver may need more time to read a bit reliably. We work in a homogeneous medium in three spatial dimensions.
+\sub{A family of positive-energy alternatives}
+Fix $c_\infty>0$. Introduce $0\le m\le N$ independent vector polarisations $P_j$ with distinct positive resonance frequencies $\Omega_j$ and couplings $g_j>0$, both in inverse time units. Use
+\[
+ \begin{split}
+ \dot E&=c_\infty\nabla\times B-\sum_jg_j\dot P_j-j_{\rm ext},
+ \qquad \dot B=-c_\infty\nabla\times E,\\
+ \ddot P_j+\Omega_j^2P_j&=g_j E,\qquad
+ \nabla\cdot(E+\textstyle\sum_jg_jP_j)=\rho_{\rm ext}.
+ \end{split}                                                        \tag{1}
+\]
+Assume $\dot\rho_{\rm ext}+\nabla\cdot j_{\rm ext}=0$. Both Gauss constraints, including $\nabla\cdot B=0$, then propagate from compatible initial data. The energy density and flux are
+\[
+ \mathcal E=\tfrac12\bigg(|E|^2+|B|^2+\sum_j
+ (|\dot P_j|^2+\Omega_j^2|P_j|^2)\bigg),\qquad
+ \mathcal S=c_\infty E\times B.
+\]
+Direct differentiation gives $\dot{\mathcal E}+\nabla\cdot\mathcal S=-j_{\rm ext}\cdot E$. All material terms cancel. The flux bound $|\mathcal S|\le c_\infty\mathcal E$ excludes responses outside the cone of speed $c_\infty$.
+
+\sub{Why the edge is attained}
+For initially resting fields and a divergence-free impressed current, take Laplace frequency $p>0$. The electric equation has spatial operator $-\Delta+\kappa(p)^2$ and right-hand side $-p\,j_{\rm ext}/c_\infty^2$, where
+\[
+ \kappa(p)=\frac{p}{c_\infty}
+ \sqrt{1+\sum_j\frac{g_j^2}{p^2+\Omega_j^2}}
+ =\frac{p}{c_\infty}+O(p^{-1}).
+\]
+Its Green kernel is $e^{-r\kappa(p)}/(4\pi r)$. After factoring out $e^{-pr/c_\infty}$ the kernel has a convergent expansion at $1/p=0$ with nonzero constant term. In detail, after removing $e^{-pr/c_\infty}/(4\pi r)$ the series is $1+\sum_{n\ge1}a_np^{-n}$ with $|a_n|\le C K^n$ by analyticity. Its inverse is a delta and the causal tail $\sum_{n\ge1}a_nt^{n-1}/(n-1)!$. This tail converges locally uniformly and its Laplace transform recovers the series for large $p$. Restoring the delay moves the delta to $r/c_\infty$. Taking a spatial curl of a point impulse supplies a solenoidal current. Choose its orientation transverse to the ray so the highest derivative has a nonzero coefficient. Smooth compact drives can approach that edge.
+
+\panel{mist}{For a transverse plane wave, set $z=\omega^2$ in fixed units and measure squared slowness. Eliminating the oscillators gives
+\[
+ F(z)=\frac{|k|^2}{\omega^2}=A+\sum_{j=1}^m\frac{r_j}{p_j-z},
+ \qquad A=c_\infty^{-2},\quad p_j=\Omega_j^2,\quad r_j=A g_j^2>0 .\tag{2}
+\]
+$F(0)$ is the inverse square of the low-frequency speed. The front speed is $A^{-1/2}$.}
+
+\pg{02\quad EXACT DATA}{A sharp count for a fixed sampling design}
+Choose units with $F(0)=1$. Following the record criterion in \citebook, we take the record to consist of samples of $F$ and its derivatives at nonnegative points below all poles. Multiplicity $k$ at a point means the value and successive derivatives through order $k-1$ in $z$. The static value counts once. Pole locations are unknown. Write $v>1$ for an independently fixed comparison speed and $\theta=v^{-2}\in(0,1)$. For equal travel distances and launch times the comparison signal arrives first exactly when $A>\theta$.
+
+\panel{mist}{\textbf{Theorem 1.} In (2) with at most $N\ge1$ resonances, $2N+1$ exact conditions including the static value determine $F$. For every fixed design of $2N$ conditions including the static value and every $\theta\in(0,1)$, there exist two admissible models that give identical records and place $A$ strictly on opposite sides of $\theta$.}
+
+\sub{Uniqueness}
+Each candidate is a rational function with numerator and denominator degrees at most $N$. After subtraction and clearing denominators the numerator has degree at most $2N$. Agreement at $2N+1$ conditions makes it zero, counting multiplicities. This is the classical multipoint rational interpolation argument [1]. Existence is assumed by taking the data from the class.
+
+\sub{Constructive lower bound with positive weights}
+List the nodes as $z_1,\ldots,z_{2N}$ with repetitions, including zero. Choose $2N$ distinct numbers $p_1<\cdots<p_{2N}$ above all nodes. Put
+\[
+ H(z)=\frac{\prod_i(z-z_i)}{\prod_j(p_j-z)}
+ =1+\sum_j\frac{D_j}{p_j-z},\qquad
+ D_j=\frac{\prod_i(p_j-z_i)}{\prod_{\ell\ne j}(p_\ell-p_j)} .           \tag{3}
+\]
+The $D_j$ alternate in sign starting positive. Let $S_+$ and $S_-$ be the sums of $|D_j|/(p_j-z)$ over positive and negative coefficients respectively. Set $h_\pm=S_\pm(0)$. Since $H(0)=0$, $h_-=h_++1$. We can choose the poles so that $h_+$ is arbitrarily large. Bring $p_2$ close to $p_1$ from above, holding all other poles fixed. Then $D_1/p_1$ diverges.
+
+Choose such a pair and write
+\[
+ \delta=\frac{2(1-\theta)}{h_++h_-},\qquad A_\pm=1-\delta h_\pm,
+ \qquad F_\pm=A_\pm+\delta S_\pm .
+\]
+Then $A_\pm=\theta\pm\delta/2$, with $0<A_-<A_+<1$ for sufficiently large $h_+$. Each model has $N$ positive weights and $F_\pm(0)=1$. Their difference is $\delta H$, which vanishes to each specified multiplicity. Set $\Omega_j=\sqrt{p_j}$ and $g_j=\sqrt{\delta|D_j|/A_\pm}$ on the corresponding subset of poles to realise each model in (1). \done
+
+The assertion is worst-case. A shorter record can decide a particular instance. For example $F(z)=F(0)$ at a single positive point below all poles forces zero resonances, since each nonzero term contributes a strictly positive difference.
+
+\pg{03\quad ADAPTIVE DATA}{Can the next reading depend on the last one?}
+\textbf{Theorem 2.} Allow a deterministic procedure to choose each next sample point from a fixed interval $[0,Z]$, using the exact history. A repeated point requests the next successive derivative. The first reading is $F(0)=1$. Even if all poles lie strictly above the interval, no such procedure using at most $2N$ readings can decide the sign of $A-\theta$ on the whole class. A single record is possible on both strict sides of the threshold.
+
+\textit{Proof.} Choose a boundary model $F_0=P_0/Q_0$ with $N$ simple poles above the interval, monic $Q_0$, positive weights and $A_0=\theta$. For example take $r_j=(1-\theta)p_j/N$. Run the procedure on $F_0$. Pad its list to $2N$ nodes with extra copies of zero if necessary and let $W$ be the monic product of the corresponding linear factors.
+
+There are real polynomials $U,V_1$ with $\deg U\le N$, $\deg V_1<N$ such that
+\[
+ UQ_0-P_0V_1=W.
+\]
+Indeed this linear map has trivial kernel by coprimality and the degree bound on $V_1$. Domain and codomain both have dimension $2N+1$. Comparing leading terms gives $U$ monic of degree $N$. Set $F_t=(P_0+tU)/(Q_0+tV_1)$. Then
+\[
+ F_t-F_0=\frac{tW}{Q_0(Q_0+tV_1)},\qquad A_t=\theta+t .
+\]
+For small real $t$, the simple real poles remain distinct, real and above the interval by the implicit function theorem. Their weights stay positive by continuity. The static value is unchanged. For opposite small signs of $t$, induction over the query history gives identical choices and answers, yet opposite strict orderings. \done
+
+\sub{Example with one resonance}
+Take $v=2/\sqrt3$. The following models agree at $F(0)=1$ and $F'(0)=1/6$.
+\[
+ F_+(z)=\frac56+\frac{1}{6(1-z)},\qquad
+ F_-(z)=\frac23+\frac{2}{3(2-z)} .                                  \tag{4}
+\]
+At $z=1/2$ a third exact reading distinguishes $7/6$ from $10/9$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[slate!55] (0,0)--(6,0) (0,0)--(0,3.35);
+\foreach \x/\l in {0/0,2/0.2,4/0.4,6/0.6}{\draw[slate!55] (\x,0)--(\x,-.07);\node[below] at (\x,-.04){\l};}
+\foreach \y/\l in {0/1.0,1.2/1.1,2.4/1.2}{\draw[slate!20] (0,\y)--(6,\y);\node[left] at (0,\y){\l};}
+\draw[teal,line width=1.3pt,domain=0:0.6,samples=81] plot ({10*\x},{12*(5/6+1/(6*(1-\x))-1)});
+\draw[blue,dashed,line width=1.3pt,domain=0:0.6,samples=81] plot ({10*\x},{12*(2/3+2/(3*(2-\x))-1)});
+\draw[slate!60,dotted] (5,0)--(5,2);
+\fill[teal] (5,2) circle (2pt);\fill[blue] (5,1.33333) circle (2pt);
+\node[teal] at (4.9,2.52){$F_+$};\node[blue] at (5.70,1.04){$F_-$};
+\node at (3,-.74){Squared frequency $z$};
+\node[anchor=west] at (-.4,3.65){\textbf{A}\quad Squared slowness};
+\begin{scope}[shift={(7.75,0)}]
+\node[anchor=west] at (-.2,3.65){\textbf{B}\quad Front speed};
+\foreach \y/\w/\c/\l/\v in {2.65/1.528/teal/Optical $+$ /1.0954,1.55/2.475/rust/Reference/1.1547,.45/3.596/blue/Optical $-$/1.2247}{
+\draw[\c,line width=2.3pt] (0,\y)--(\w,\y);
+\node[anchor=west,\c] at (0,\y+.31){\l};
+\node[anchor=west] at (\w+.05,\y){\v};}
+\draw[slate!55] (0,.05)--(0,3.14);
+\node[anchor=west] at (-.12,-.49){Bars start at unit speed};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\color{slate}\textbf{Figure 1.} Calculated from (4). Both curves start with the same slope. The reference pulse arrives first in the $+$ model and last in the $-$ model. Neither curve represents measured vacuum dispersion.\par}
+
+\pg{04\quad FINITE PRECISION}{What controls the uncertainty in a front?}
+Exact uniqueness alone gives no uniform precision guarantee if poles and couplings can grow without bound. For a common pole $P>Z>0$ and $0<A<1$ let
+\[
+ F_A(z)=A+\frac{(1-A)P}{P-z},\qquad
+ \sup_{0\le z\le Z}|F_{A_1}(z)-F_{A_2}(z)|
+ = |A_1-A_2|\frac{Z}{P-Z}.                                         \tag{5}
+\]
+Take $A_1=5/6$, $A_2=2/3$. With $v=2/\sqrt3$, their front orderings remain opposite while the right side tends to zero. A record with uniform absolute error in function values at least half that difference can be the midpoint of the two curves. The construction requires weight $(1-A)P$ and coupling $g=\sqrt{(1-A)P/A}$. Both grow with $P$. This cost is essential to the example.
+
+\sub{A bound without an upper frequency cutoff}
+\textbf{Proposition 1.} Suppose the sum of the spectral weights $\sum_j r_j$ is independently bounded by $S$. At one positive $z$ below all resonances define
+\[
+ T=1-A=\sum_j\frac{r_j}{p_j},\qquad D=\frac{F(z)-1}{z}
+   =\sum_j\frac{r_j}{p_j(p_j-z)} .
+\]
+Then
+\[
+ T^2\le D(S-zT),\qquad
+ 0\le T\le\frac{\sqrt{z^2 D^2+4SD}-zD}{2}.                          \tag{6}
+\]
+\textit{Proof.} Write $r_j/p_j$ as the product of $\sqrt{r_j/[p_j(p_j-z)]}$ and $\sqrt{r_j(p_j-z)/p_j}$. Cauchy--Schwarz gives (6) on summation. The positive root increases with $D$. For $S,D>0$ and root $T_*<1$, one pole of weight $S$ at $p=S/T_*=z+T_*/D$ attains it. At $D=0$, all weights vanish. \done
+
+\sub{The exact ambiguity left by one reading}
+In fact, for $D>0$ every $0<T<1$ allowed by (6) is attainable if poles may approach the sampling point from above. Place one pole at $p=z+T/D$ with weight $r=Tp=zT+T^2/D\le S$. This gives the prescribed $D$ and $F(0)=1$. Thus if $T_0=1-\theta$, the critical spectral budget is
+\[
+ S_{\rm crit}=zT_0+T_0^2/D .
+\]
+Below this budget the fixed comparison signal arrives first in every admissible model. At equality a tie becomes possible. Above it the same record permits both strict orderings. One resonance suffices.
+
+\sub{A numerical decision with an error bar}
+In dimensionless units let $z=1/2$, $1\le F(z)\le1.01$ and $S\le1$. Then $D\le0.02$ and $T\le(\sqrt{0.0801}-0.01)/2<0.137$. Hence $A>0.863>3/4$. The comparison signal arrives first throughout this uncertainty set. At the upper reading $F(z)=1.01$ the critical budget for $\theta=3/4$ is $3.25$. Raising the cap to $4$ admits both $T=0.10$ and $T=0.27$ at that same reading. The budgets require independent justification.
+
+\panel{mist}{\textbf{A different budget.} A cap $G$ on $\sum g_j^2$ permits spectral weight at most $(1-T)G$. For $D>0$ the minimum required $G$ is $(zT+T^2/D)/(1-T)$, increasing in $T$. At a tie $G_{\rm crit}=S_{\rm crit}/\theta$, or $13/3$ in the example.}
+
+\pg{05\quad WHAT THE DATA IDENTIFY}{How to break the ambiguity}
+\sub{A stability estimate for distinct frequency samples}
+Let $0<Z<P$ and require $Z<p_j\le P$ for every pole. Let $x_0,\ldots,x_{2N}$ be distinct points of $[0,Z]$ for two candidates $F_1,F_2$, with $x_0=0$. If $|F_1(x_i)-F_2(x_i)|\le e_i$, then
+\[
+ |A_1-A_2|\le\sum_{i=0}^{2N}e_i
+ \frac{(P-x_i)^{2N}}{\prod_{k\ne i}|x_i-x_k|}.                     \tag{7}
+\]
+To see this, multiply the difference by the product of the denominator factors $(p_j-z)$ from both candidates, counting common factors twice. Pad to $2N$ factors with $(P-z)$. The resulting polynomial has degree at most $2N$ with leading coefficient at order $2N$ equal to $A_1-A_2$. Read that coefficient from its Lagrange interpolation polynomial. Each factor at $x_i$ is at most $P-x_i$. This proves (7) even when one candidate has no poles.
+
+If both models fit a common reading to tolerances $\eta_i$, one may use $e_i=2\eta_i$, with $e_0=0$ under exact static calibration. Nearby sample points can make the estimate large. A nominal number of samples says little about precision without their spacing and a pole bound.
+
+\sub{What was withheld from the record?}
+Theorems 1 and 2 allow the bare propagation coefficient $c_\infty$ to vary across theories. In a material model with the conventional high-frequency vacuum limit [2], prescribing the physical vacuum light speed $\cv$ as $c_\infty$ fixes $A$ at the outset. Changing the resonances then changes dispersion while leaving the front unchanged. The two orderings require different high-frequency limits.
+
+An independent measurement can also resolve the ambiguity. In the energy-normalised variables of (1), a transverse plane wave satisfies
+\[
+ B=(c_\infty/\omega)\,k\times E,\qquad
+ |B|/|E|=c_\infty\sqrt{F(z)} .
+\]
+If both amplitudes are calibrated independently in this normalisation, their ratio and one positive-frequency value of $F$ identify $c_\infty$. A magnetic calibration that already uses the unknown speed would be circular.
+
+\sub{Comparison with earlier work}
+The upper count is the classical rational interpolation count [1]. Related problems include real-axis bounds from multipoint Pad\'e approximation [6] and reconstruction of Stieltjes responses from approximate data [3]. Here we seek opposite front orderings at the same adaptive record, subject to positivity and a fixed pole count.
+
+Single-oscillator extrema also occur in optical dispersion bounds [7]. To see the connection, set $H=F-A$ for nonzero response. Cauchy--Schwarz gives $H^2\le S H'$ with derivative in $z$. Integrating $H'/H^2$ from zero to $z$ yields
+\[
+  \frac1T-\frac1{T+zD}\ge\frac{z}{S},
+\]
+which is precisely (6). Section 4 adds the explicit tie threshold and the converse construction for any feasible $T$. With both pole bounds known, $p_{\min}\le p_j\le P$, weighting each summand in $D$ by $p_j-z$ gives $(p_{\min}-z)D\le T\le(P-z)D$.
+
+\pg{05.1\quad OPTIMAL MEASUREMENTS}{Where to place the readings}
+Fix $0<Z<P$, $n=2N$ and the family (2) with $F(0)=1$ and $Z<p_j\le P$. Allow arbitrarily close distinct poles. We impose no additional budget on the weights. This section uses values only. For a set $X\subset[0,Z]$, define the amplification of errors in recovering $A$ by
+\[
+  \mathcal L(X)=\sup_{F_1\ne F_2}
+   \frac{|A_1-A_2|}{\sup_{x\in X}|F_1(x)-F_2(x)|}.
+\]
+We use the full band or $n$ distinct positive points. Write $\|G\|_X=\sup_{x\in X}|G(x)|$. The denominator is then positive by Theorem 1 and exact static calibration. Each $x$ is a squared frequency. The corresponding angular frequency is $\sqrt{x}$.
+
+\panel{mist}{\textbf{Theorem 3 (sharp sampling constant).} Write $b=Z/(P-Z)$, $c=\cos(\pi/(2n))$, and let $T_n$ be the Chebyshev polynomial defined by $T_n(\cos t)=\cos(nt)$. The unique unordered set $X_*$ of $n$ positive points minimising $\mathcal L$ is
+\[
+ y_i=b\,\frac{c-\cos(i\pi/n)}{1+c},\qquad x_i=\frac{P y_i}{1+y_i},
+ \quad i=1,\ldots,n.                                                  \tag{7a}
+\]
+It attains the full-band constant
+\[
+ \mathcal L(X_*)=\mathcal L([0,Z])=K,\qquad
+ K=T_n\!\left(c+\frac{1+c}{b}\right).                               \tag{7b}
+\]
+For any design of $n$ distinct positive points the sum of coefficients in (7) over the positive nodes is its exact $\mathcal L(X)$. Sharpness refers to a supremum over admissible pairs.}
+
+\sub{Proof of the upper bound}
+Put $y=x/(P-x)$ and $y_0=x_0=0$. Let $L_i$ denote the Lagrange basis for the transformed nodes. The identity $y_i-y_j=P(x_i-x_j)/[(P-x_i)(P-x_j)]$ gives
+\[
+ \mathcal L(X)\le C_X:=\sum_{i=1}^{n}|L_i(-1)|
+   =\sum_{i=1}^{n}\frac{(P-x_i)^n}{\prod_{0\le j\le n,\,j\ne i}|x_i-x_j|}.
+\]
+Put $q(y)=T_n((1+c)y/b-c)$. The argument of $T_n$ runs from $-c$ to $1$, so $\|q\|_{[0,b]}=1$ in the uniform norm. The left endpoint gives $q(0)=\cos(n\pi-\pi/2)=0$, and $q(-1)=K$ since $n$ is even. For nodes in increasing order, $L_i(-1)$ has sign $(-1)^i$. At the nodes (7a), $q(y_i)=(-1)^i$. Interpolating $q$ at $-1$ gives $C_{X_*}=K$. In particular $\mathcal L([0,Z])\le\mathcal L(X_*)\le K$.
+
+\sub{Why another step is needed}
+The shifted polynomial and extremal points occur in slope estimation without an intercept [8]. Chebyshev designs also arise in local rational regression [9]. Our criterion compares two positive rational responses under deterministic absolute errors. To prove optimality we must realise the extremal discrepancies using actual members of that class.
+
+\sub{One resonance}
+If $P=2$, $Z=1$ and $N=1$, the two positive nodes are $2-\sqrt2$ and $1$. Their sharp constant is $5+4\sqrt2$. Equal spacing gives $11$. The effect of spacing increases rapidly with the number of allowed poles in this example.
+
+\pg{05.2\quad SHARPNESS}{Two constructions inside the oscillator class}
+\sub{First proof by splitting positive weights}
+Take any ordered set of $n$ positive nodes and let $h$ interpolate $h(0)=0$, $h(y_i)=(-1)^i$ in degree at most $n$. Then $h(-1)=C_X$. It has a zero at zero and a zero between each successive pair of positive nodes. Consequently its degree is $n$ and its leading coefficient is positive, since $h(y_n)=1$. Set
+\[
+ W(x)=(P-x)^n h\!\left(\frac{x}{P-x}\right).
+\]
+This polynomial vanishes at zero, has leading coefficient $C_X$ and satisfies $W(P)>0$. Choose $n$ distinct poles $Z<p_1<\cdots<p_n<P$ sufficiently close to $P$. The partial fraction coefficients in
+\[
+ R(x)=\frac{W(x)}{\prod_{j=1}^n(p_j-x)}
+ = C_X+\sum_{j=1}^n\frac{d_j}{p_j-x},\qquad
+ d_j=\frac{W(p_j)}{\prod_{k\ne j}(p_k-p_j)}
+\]
+alternate in sign, starting positive, because $W(p_j)>0$ and exactly $j-1$ denominator factors are negative. Let $S_\pm$ collect the positive and negative terms with their absolute weights as in Section 2, and set $s_\pm=S_\pm(0)$. Then $s_--s_+=C_X$. For any fixed $\theta\in(0,1)$ take
+\[
+ \delta=\frac{2(1-\theta)}{s_++s_-},\qquad F_\pm=1-\delta s_\pm+\delta S_\pm .
+\]
+As the poles approach $P$, the numerator $W(p_1)$ stays positive and bounded away from zero while the $n-1$ denominator factors vanish. Thus $d_1/p_1$ diverges and $\delta\to0$. Eventually $A_\pm=\theta\pm\delta C_X/2$ lie in $(0,1)$. Both models have $N$ positive weights and the same static value. Their difference is $\delta R$. Uniformly for $0\le x\le Z$,
+\[
+ R(x)=h\!\left(\frac{x}{P-x}\right)\prod_{j=1}^n\frac{P-x}{p_j-x}
+ \longrightarrow h\!\left(\frac{x}{P-x}\right).
+\]
+On the nodes the limiting norm is one. Hence $\mathcal L(X)=C_X$. For $X_*$ the interpolant is $q$ and the limiting norm on the entire band is also one. This proves (7b). For every design $K=q(-1)=\sum_{i=1}^n L_i(-1)q(y_i)\le C_X$, with equality only if $q(y_i)=(-1)^i$ for all $i>0$. There are exactly $n$ points of modulus one in $[0,b]$, proving uniqueness. \done
+
+\sub{Independent check by perturbing a single model}
+Choose $F_0=B/Q$ as in Theorem 2 with $N$ distinct poles in $(Z,P)$ and $A_0=\theta$. Use the polynomial $W$ above. The same invertible linear map gives $UQ-BV_1=W$. Thus $F_t=(B+tU)/(Q+tV_1)$ satisfies
+\[
+ A_t=\theta+tC_X,\qquad (F_t-F_0)/t=W/[Q(Q+tV_1)] .
+\]
+At fixed poles both signs of small $t$ preserve admissibility and $F_t(0)=1$. First take $t\to0$, then bring the poles to $P$ from below. The quotient converges in these successive limits to $h(x/(P-x))$ uniformly on the band. This gives the same lower bounds without splitting the weights. The order of limits matters. Positivity is preserved in a neighbourhood of each distinct-pole model. No uniform neighbourhood at a multiple pole is required.
+
+\pg{05.3\quad FROM THE BOUND TO A MEASUREMENT}{Four samples versus an entire band}
+With $N=2$, $Z=1$ and $P=2$, the optimal squared frequencies are $0.20253$, $0.64885$, $0.91761$ and $1$ (rounded). Compared with equal spacing in $x$, the multiplier for $A$ falls by $44.9\%$, from $839$ to $462.264$. For errors of $10^{-6}$ per reading, the respective error bounds are $0.000839$ and less than $0.000463$.
+
+\begin{center}
+\begin{tikzpicture}[x=12.4cm,y=1.16cm,font=\sffamily\small]
+\draw[slate!55] (0,-1.04)--(0,1.08);
+\foreach \z in {-1,0,1}{
+ \draw[slate!27] (0,\z)--(1,\z);
+ \node[anchor=east] at (0,\z){$\z$};}
+\foreach \x/\y in {0.2025296242/-1,0.6488466976/1,0.9176077997/-1,1/1}{
+ \draw[teal!55,densely dotted] (\x,-1.42)--(\x,\y);}
+\draw[teal,line width=1.1pt] plot coordinates {
+(0.0000000,0.00000000) (0.0041667,-0.04145199) (0.0083333,-0.08201854) (0.0125000,-0.12169903) (0.0166667,-0.16049295)
+(0.0208333,-0.19839984) (0.0250000,-0.23541936) (0.0291667,-0.27155124) (0.0333333,-0.30679531) (0.0375000,-0.34115148)
+(0.0416667,-0.37461977) (0.0458333,-0.40720027) (0.0500000,-0.43889321) (0.0541667,-0.46969887) (0.0583333,-0.49961767)
+(0.0625000,-0.52865011) (0.0666667,-0.55679680) (0.0708333,-0.58405848) (0.0750000,-0.61043597) (0.0791667,-0.63593021)
+(0.0833333,-0.66054227) (0.0875000,-0.68427331) (0.0916667,-0.70712464) (0.0958333,-0.72909765) (0.1000000,-0.75019389)
+(0.1041667,-0.77041502) (0.1083333,-0.78976283) (0.1125000,-0.80823922) (0.1166667,-0.82584627) (0.1208333,-0.84258614)
+(0.1250000,-0.85846116) (0.1291667,-0.87347379) (0.1333333,-0.88762664) (0.1375000,-0.90092245) (0.1416667,-0.91336411)
+(0.1458333,-0.92495466) (0.1500000,-0.93569731) (0.1541667,-0.94559541) (0.1583333,-0.95465245) (0.1625000,-0.96287211)
+(0.1666667,-0.97025822) (0.1708333,-0.97681477) (0.1750000,-0.98254593) (0.1791667,-0.98745602) (0.1833333,-0.99154956)
+(0.1875000,-0.99483123) (0.1916667,-0.99730590) (0.1958333,-0.99897861) (0.2000000,-0.99985458) (0.2041667,-0.99993924)
+(0.2083333,-0.99923820) (0.2125000,-0.99775726) (0.2166667,-0.99550242) (0.2208333,-0.99247988) (0.2250000,-0.98869604)
+(0.2291667,-0.98415751) (0.2333333,-0.97887110) (0.2375000,-0.97284384) (0.2416667,-0.96608299) (0.2458333,-0.95859599)
+(0.2500000,-0.95039053) (0.2541667,-0.94147451) (0.2583333,-0.93185607) (0.2625000,-0.92154358) (0.2666667,-0.91054562)
+(0.2708333,-0.89887103) (0.2750000,-0.88652889) (0.2791667,-0.87352851) (0.2833333,-0.85987945) (0.2875000,-0.84559152)
+(0.2916667,-0.83067478) (0.2958333,-0.81513955) (0.3000000,-0.79899641) (0.3041667,-0.78225618) (0.3083333,-0.76492998)
+(0.3125000,-0.74702916) (0.3166667,-0.72856536) (0.3208333,-0.70955049) (0.3250000,-0.68999674) (0.3291667,-0.66991658)
+(0.3333333,-0.64932274) (0.3375000,-0.62822825) (0.3416667,-0.60664644) (0.3458333,-0.58459091) (0.3500000,-0.56207556)
+(0.3541667,-0.53911458) (0.3583333,-0.51572246) (0.3625000,-0.49191400) (0.3666667,-0.46770428) (0.3708333,-0.44310869)
+(0.3750000,-0.41814295) (0.3791667,-0.39282307) (0.3833333,-0.36716535) (0.3875000,-0.34118644) (0.3916667,-0.31490328)
+(0.3958333,-0.28833314) (0.4000000,-0.26149358) (0.4041667,-0.23440251) (0.4083333,-0.20707814) (0.4125000,-0.17953900)
+(0.4166667,-0.15180395) (0.4208333,-0.12389217) (0.4250000,-0.09582314) (0.4291667,-0.06761669) (0.4333333,-0.03929296)
+(0.4375000,-0.01087241) (0.4416667,0.01762419) (0.4458333,0.04617573) (0.4500000,0.07476079) (0.4541667,0.10335763)
+(0.4583333,0.13194421) (0.4625000,0.16049817) (0.4666667,0.18899682) (0.4708333,0.21741719) (0.4750000,0.24573598)
+(0.4791667,0.27392961) (0.4833333,0.30197420) (0.4875000,0.32984557) (0.4916667,0.35751924) (0.4958333,0.38497047)
+(0.5000000,0.41217425) (0.5041667,0.43910526) (0.5083333,0.46573796) (0.5125000,0.49204653) (0.5166667,0.51800492)
+(0.5208333,0.54358682) (0.5250000,0.56876571) (0.5291667,0.59351485) (0.5333333,0.61780728) (0.5375000,0.64161586)
+(0.5416667,0.66491327) (0.5458333,0.68767200) (0.5500000,0.70986440) (0.5541667,0.73146268) (0.5583333,0.75243894)
+(0.5625000,0.77276516) (0.5666667,0.79241323) (0.5708333,0.81135499) (0.5750000,0.82956222) (0.5791667,0.84700669)
+(0.5833333,0.86366017) (0.5875000,0.87949443) (0.5916667,0.89448134) (0.5958333,0.90859280) (0.6000000,0.92180086)
+(0.6041667,0.93407768) (0.6083333,0.94539561) (0.6125000,0.95572722) (0.6166667,0.96504530) (0.6208333,0.97332294)
+(0.6250000,0.98053354) (0.6291667,0.98665089) (0.6333333,0.99164918) (0.6375000,0.99550305) (0.6416667,0.99818767)
+(0.6458333,0.99967875) (0.6500000,0.99995265) (0.6541667,0.99898638) (0.6583333,0.99675768) (0.6625000,0.99324513)
+(0.6666667,0.98842814) (0.6708333,0.98228707) (0.6750000,0.97480331) (0.6791667,0.96595933) (0.6833333,0.95573877)
+(0.6875000,0.94412654) (0.6916667,0.93110888) (0.6958333,0.91667351) (0.7000000,0.90080966) (0.7041667,0.88350822)
+(0.7083333,0.86476184) (0.7125000,0.84456504) (0.7166667,0.82291434) (0.7208333,0.79980834) (0.7250000,0.77524795)
+(0.7291667,0.74923640) (0.7333333,0.72177949) (0.7375000,0.69288570) (0.7416667,0.66256634) (0.7458333,0.63083572)
+(0.7500000,0.59771135) (0.7541667,0.56321409) (0.7583333,0.52736834) (0.7625000,0.49020228) (0.7666667,0.45174803)
+(0.7708333,0.41204189) (0.7750000,0.37112458) (0.7791667,0.32904145) (0.7833333,0.28584278) (0.7875000,0.24158397)
+(0.7916667,0.19632590) (0.7958333,0.15013513) (0.8000000,0.10308428) (0.8041667,0.05525229) (0.8083333,0.00672477)
+(0.8125000,-0.04240564) (0.8166667,-0.09203895) (0.8208333,-0.14206739) (0.8250000,-0.19237507) (0.8291667,-0.24283752)
+(0.8333333,-0.29332128) (0.8375000,-0.34368344) (0.8416667,-0.39377118) (0.8458333,-0.44342125) (0.8500000,-0.49245948)
+(0.8541667,-0.54070020) (0.8583333,-0.58794572) (0.8625000,-0.63398568) (0.8666667,-0.67859648) (0.8708333,-0.72154059)
+(0.8750000,-0.76256589) (0.8791667,-0.80140495) (0.8833333,-0.83777429) (0.8875000,-0.87137357) (0.8916667,-0.90188483)
+(0.8958333,-0.92897157) (0.9000000,-0.95227789) (0.9041667,-0.97142755) (0.9083333,-0.98602299) (0.9125000,-0.99564428)
+(0.9166667,-0.99984807) (0.9208333,-0.99816644) (0.9250000,-0.99010576) (0.9291667,-0.97514540) (0.9333333,-0.95273648)
+(0.9375000,-0.92230050) (0.9416667,-0.88322791) (0.9458333,-0.83487665) (0.9500000,-0.77657059) (0.9541667,-0.70759785)
+(0.9583333,-0.62720918) (0.9625000,-0.53461609) (0.9666667,-0.42898903) (0.9708333,-0.30945539) (0.9750000,-0.17509748)
+(0.9791667,-0.02495032) (0.9833333,0.14200055) (0.9875000,0.32682152) (0.9916667,0.53063333) (0.9958333,0.75461368)
+(1.0000000,1.00000000)
+};
+\foreach \x/\y in {0.2025296242/-1,0.6488466976/1,0.9176077997/-1,1/1}{
+ \fill[teal] (\x,\y) circle (2.1pt);}
+\node[anchor=west] at (0,1.38){\textbf{Limiting normalised discrepancy}\quad $q(x/(2-x))$};
+\draw[slate!60] (0,-1.46)--(1,-1.46);
+\draw[slate!60] (0,-1.82)--(1,-1.82);
+\node[anchor=east,text=teal] at (-.012,-1.46){Optimal};
+\node[anchor=east,text=rust] at (-.012,-1.82){Equal};
+\foreach \x in {0.2025296242,0.6488466976,0.9176077997,1}{
+ \fill[teal] (\x,-1.46) circle (2.35pt);}
+\foreach \x in {.25,.5,.75,1}{
+ \node[fill=rust,inner sep=2pt] at (\x,-1.82){};}
+\foreach \x/\v in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1}
+ \node[below] at (\x,-1.96){\v};
+\node at (.5,-2.62){Squared frequency $x$};
+\end{tikzpicture}
+\end{center}
+{\small\color{slate}\textbf{Figure 2.} Circles mark the alternating extrema of the limiting discrepancy $(F_+-F_-)/\delta$. Squares mark equal spacing in $x$. Both designs use exact static calibration.\par}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\textbf{Resonances $N$} & \textbf{Positive samples} & \textbf{Optimal $K$} & \textbf{Equal spacing $C_X$} \\
+\midrule
+1 & 2 & 10.657 & 11\\
+2 & 4 & 462.264 & 839\\
+3 & 6 & 16\,930.809 & 56\,865.133\\
+4 & 8 & 596\,804.043 & 3\,788\,941.121\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{slate}Constants for $Z=1$ and $P=2$, rounded to three decimal places where needed.\par}
+
+\sub{What a bounded error means for an estimate}
+Let $E_X(\varepsilon)$ denote the minimax absolute error in $A$ for any design in Section 5.1, including the full band. Keep $F(0)$ exact and allow errors up to $\varepsilon$ per value. With $H_X=\mathcal L(X)$,
+\[
+ E_X(\varepsilon)=\tfrac12\sup_{\|F_1-F_2\|_X\le 2\varepsilon}|A_1-A_2|
+ \le \min\{1/2,H_X\varepsilon\}. \tag{7c}
+\]
+Models fitting one record differ by at most $2\varepsilon$ on $X$. Each such pair shares its midpoint record. The midpoint of the extreme feasible $A$ values minimises worst-case error, using the infimum and supremum for missing endpoints.
+
+In the perturbation proof of Section 5.2 use $h$ for finite $X$ or $q$ for the band. Given $\rho>0$, choose poles near $P$ so $\|W/Q^2\|_X<1+\rho/2$. For small $\varepsilon$, $F_{\pm t}$ fit $F_0$ at $t=\varepsilon/(1+\rho)$, with targets $2H_Xt$ apart. Thus $E_X(\varepsilon)\ge H_X t$. Sending $\varepsilon$ then $\rho$ to zero gives $E_X(\varepsilon)/\varepsilon\to H_X$ for each fixed design.
+
+\textbf{Decision rule.} For a feasible record the midpoint $\widehat A$ certifies the ordering if $|\widehat A-\theta|>H_X\varepsilon$.
+
+\pg{06\quad THE TOY MODEL}{Which assumptions decide the speed ordering?}
+We now hold the electromagnetic response fixed and ask which neutral speeds it permits. The following model has a common time and no resonant medium. Consider ten real components in three dimensions. There is a scalar $s$, two polar vectors $u,E$ and an axial vector $B$. Fix the energy density $(s^2+|u|^2+|E|^2+|B|^2)/2$. Take linear constant-coefficient evolution with first spatial derivatives only, no lower-order terms, and symmetric derivative matrices in these coordinates. Require covariance under rotations and reflections. Both electric and magnetic divergences must be stationary for every free field.
+
+\sub{Classification of the allowed derivative terms}
+\textbf{Proposition 2.} In these variables every such law has the form
+\[
+\begin{aligned}
+ \dot s&=-a\nabla\cdot u, &
+ \dot u&=-a\nabla s+b\nabla\times B,\\
+ \dot E&=d\nabla\times B, &
+ \dot B&=-b\nabla\times u-d\nabla\times E .
+\end{aligned}                                                        \tag{8}
+\]
+The three real coefficients have dimensions of speed. For $a\ne0$, $d\ne0$, scalar signals propagate at $|a|$ and transverse radiation in $B$ at $\sqrt{b^2+d^2}$. Requiring the observed pair $E,B$ itself to obey closed Maxwell equations sets $b=0$.
+
+\textit{Proof.} A scalar couples through a gradient and its transpose, a divergence, to either polar vector. Reflection symmetry excludes the axial vector. Between vectors, the only isotropic term linear in the wave vector is a cross product, which exchanges parity. Symmetry of the coefficient matrices pairs the two curls with opposite signs. The divergence identity for $E$ removes its gradient of $s$. These exhaust the scalar, dot and cross products allowed by the stated transformations.
+
+Taking another time derivative gives $\ddot s=a^2\Delta s$. With $h=\sqrt{b^2+d^2}$, the transverse part of $(bu+dE)/h$ pairs with $B$ in a Maxwell system of speed $h$. The orthogonal transverse combination is stationary. Longitudinal $B$ and $E$ are constant. If $b\ne0$, $\dot B$ depends on independent $u$ data. \done
+
+\sub{Three systems with identical electromagnetism}
+Set $b=0$, $d=1$ and choose $a=0.8,1$ or $1.2$ in the same units. The charge law and electromagnetic response are identical in all three theories. A local source term $-j$ in $\dot E$ preserves $\nabla\cdot E=\rho$ when $\dot\rho=-\nabla\cdot j$. The energy is positive and the free evolution reversible in each case. In particular a trace of the electromagnetic variables in isolation cannot tell the observer which of the three neutral speeds was chosen.
+
+For comparison, if one requires the same Lorentz-invariant vacuum action for a scalar with no other background tensor, the quadratic two-derivative term is proportional to $(\partial_t\phi)^2-d^2|\nabla\phi|^2$ for light speed $d>0$. Its characteristics coincide with the photon cone. This is a stronger symmetry requirement than spatial isotropy in (8).
+
+\panel{mist}{Locality, these symmetries, energy conservation and a Maxwell sector leave $a/d$ free. The next calculation asks whether one additional rule for \emph{all} components fixes that ratio. The projected model below uses a preferred time.}
+
+\pg{07\quad PROJECTED TRANSPORT}{One transport rule for all components}
+Let $n\in S^2$ label a direction at each spatial point. The real angular state $f(x,n)$ is a polar vector. Use the inner product $(f,h)=\ang{f\cdot h}$, where brackets mean the uniform spherical average. Choose a finite-dimensional subspace $\Hh$ invariant under $f(n)\mapsto Rf(R^{-1}n)$ for $R\in O(3)$. Let $\prj$ be the orthogonal projection onto $\Hh$ at fixed $x$, $M_a f=(n\cdot a)f$, and $\mk_a=\prj M_a|_{\Hh}$.
+
+For a speed $V>0$, choose the allowed derivative minimising $\norm{\dot f+Vn\cdot\nabla f}^2$ in the angular norm. Equivalently,
+\[
+ \dot f=-V\sum_{i=1}^{3}\mk_{\ee_i}\partial_i f .                      \tag{9}
+\]
+Angular moment methods motivate the question [4]. Here (9) is postulated to be exact even at arbitrarily short wavelengths. It uses a preferred time. In Fourier space the propagator $e^{-itV\mk_k}$ is unitary. The directional energy flux $V(f,\mk_a f)/2$ is bounded in magnitude by $V(f,f)/2$ for a unit $a$.
+
+\sub{Which readouts behave like electric and magnetic fields?}
+Include the scalar angular state $S(n)=n$ and assume mobility, $\mk_{\ee_z}S\ne0$. Use Riesz representatives $E_a,B_a\in\Hh$. Let $a\cdot E=(E_a,f)$ and $a\cdot B=(B_a,f)$ be local polar and axial readouts linear in $a$, without derivatives, with $\|E_a\|=\|B_a\|=|a|$. Impose
+\[
+  \mk_a E_a=\mk_a B_a=0 \quad\text{for every }a.                       \tag{10}
+\]
+By symmetry of $\mk_a$, this makes both divergences stationary for all free initial data. This requirement is stronger than checking selected transverse waves.
+
+Put $P_n=I-nn^\top$ and define the mutually orthogonal vector families
+\[
+ U_a=\sqrt3\,n(n\cdot a),\qquad X_a=\sqrt{3/2}\,P_na,\qquad
+ Y_a=-\sqrt{3/2}\,n\times a .
+\]
+Each preserves the inner product of its vector labels by $\ang{nn^\top}=I/3$. Finite-dimensional invariant subspaces in angular $L^2$ admit smooth representatives. Indeed smoothing by convolution on the rotation group preserves the subspace and approaches its identity in norm, hence is invertible there for sufficiently narrow kernels. At fixed $n$, invariance under rotations about $n$ permits longitudinal, transverse and quarter-turn maps. Reflections separate the last from the first two. Thus $E_a=\alpha U_a+\beta X_a$ and $B_a=\pm Y_a$. Pairing (10) with $S$ gives $\alpha |a|^2/\sqrt3=0$. Choose signs so $E_a=X_a$ and $B_a=Y_a$.
+
+The identities $M_aX_b-M_bX_a=Y_{a\times b}$ and $M_aY_b-M_bY_a=-X_{a\times b}$ follow by direct expansion. Polarising (10) makes the projected terms antisymmetric, so each projected difference is twice its first term. Equation (9) therefore gives
+\[
+ \dot E=\cg\nabla\times B,\quad\dot B=-\cg\nabla\times E,\qquad
+ \boxed{\cg=V/2}.                                                      \tag{11}
+\]
+
+\sub{Why the projection matters}
+The projection acts at each spatial point. The coefficient $1/2$ is also the magnitude of the dipole term for $|m|=|s|=1$, $\ell=1$ in the spin-weighted harmonic recurrence [10, eq.~(58)]. Our argument uses the Gauss identities to select the readouts. A physical theory would need to explain why the omitted angular modes remain absent at all frequencies.
+
+\pg{08\quad THE SPEED THEOREM}{The first scalar disturbance}
+\textbf{Theorem 4.} Under (9)--(10) and the angular assumptions in Section 7, the Maxwell sector is invariant. The retarded response from $S$ to $S$ has a front of speed $\vs=V\max_{p_\xi>0}|\xi|\ge V/\sqrt3$, with weights defined below. The lower bound $\vs/\cg\ge 2/\sqrt3$ is attained in ten dimensions.
+
+\textit{Proof.} The Maxwell block is invariant by (11), and symmetry makes its orthogonal complement invariant. The projection of $U_a$ is a polar family orthogonal to the retained $X_a$. The same classification thus gives $\prj U_a=\lambda U_a$. Idempotence forces $\lambda\in\{0,1\}$. Since $\mk_aS=\prj U_a/\sqrt3$, mobility requires $\lambda=1$.
+
+Write $p_\xi$ for the squared norm of the projection of $S$ onto the $\xi$-eigenspace of $\mk_{\ee_z}$. Spatial inversion pairs opposite eigenvalues with equal weights. Rotation makes the weights independent of axis. The relevant second moment is
+\[
+  \sum p_\xi=1,\quad \sum p_\xi\xi^2=\norm{\mk_{\ee_z}S}^2=\tfrac13,
+  \qquad |\xi|\le 1 .                                                \tag{12}
+\]
+Some observable $|\xi|$ is at least $1/\sqrt3$. In fact, if $p$ is the total weight at $|\xi|>1/2$, then $1/3\le(1-p)/4+p$ gives $p\ge1/9$. This weight is a property of the impulse response. It gives no guessing probability.
+
+\sub{Why this is a front}
+The spatial Fourier response at $t>0$ is $p_0+\sum_{\xi>0}2p_\xi\cos(V\xi|k|t)$. For $r=|x|>0$ the inverse transform of a cosine with $w=V\xi$ is
+\[
+ \partial_t\frac{\delta(t-r/w)}{4\pi w^2r}.
+\]
+Indeed the undifferentiated shell transforms to $\sin(w|k|t)/(w|k|)$. Different speeds have disjoint shells away from the origin. Equal-speed weights add. Smooth compact drives and tests with nonzero time derivative can therefore resolve the leading shell.
+
+\sub{A second calculation in the minimal space}
+Retain just $S,U,X,Y$ with coefficients $s,u,E,B$. These ten independent components are all required above. Direct angular integration with $C_k a=k\times a$ gives
+\[
+ \mk_k=\begin{pmatrix}
+ 0&k^\top/\sqrt3&0&0\\ k/\sqrt3&0&0&0\\
+ 0&0&0&-C_k/2\\0&0&C_k/2&0
+ \end{pmatrix},\qquad
+ \det(xI-\mk_k)=x^4(x^2-|k|^2/3)(x^2-|k|^2/4)^2 .                  \tag{13}
+\]
+The cross blocks vanish by radial--tangential orthogonality. Within each block only the second angular moment survives. This verifies (10) directly and gives $(a,b,d)=(V/\sqrt3,0,V/2)$ in (8). The excess in squared speeds is $V^2(1/3-1/4)=V^2/12$. \done
+
+In the minimal example $\vs/\cg=2/\sqrt3$. Taking $\cg=1$ gives exactly the comparison speed used in (4). This choice of units supplies no physical vacuum calibration.
+
+\pg{09\quad WHAT ELECTRICAL EXPERIMENTS MISS}{Two projections with identical electric records}
+The following comparison uses the same $V$ and the same Maxwell readouts in both models. It develops a construction from the first version of this paper [5].
+\sub{Which extra angular states change the bound?}
+Write $m_j=\sum_\xi p_\xi\xi^j$. Put $\mu=n\cdot\ee_z$, $Q=n(\mu^2-1/3)$ and $H=\mk_{\ee_z}$. Mobility gave $HS=n\mu$, hence $H^2S=S/3+\prj Q$. Since $Q$ is orthogonal to $S$, the fourth moment of the observed spectral distribution is
+\[
+ m_4=\norm{H^2S}^2=\tfrac19+\norm{\prj Q}^2,\qquad
+ \frac{\vs^2}{V^2}\ge\frac{m_4}{m_2}=\tfrac13+3\norm{\prj Q}^2 .
+\]
+Indeed $\xi^4\le(\vs/V)^2\xi^2$ on the observed support. Thus equality at $V/\sqrt3$ requires $\prj Q=0$, which also suffices because $H^2S=S/3$ then fixes every visible squared eigenvalue. 
+\sub{A gap forced by the Gauss constraint}
+For symmetric traceless $T$ set $Q_T=n(n^\top Tn)$ and $W_T=P_n Tn$. Since $M_aX_a=\sqrt{3/2}\,P_n aa^\top n$, (10) gives $\prj W_T=0$ by linearity. The map $T\mapsto\prj Q_T$ commutes with the orthogonal group. At fixed $n$ only the scalar $n^\top Tn$ and the tangential vector $P_nTn$ can contribute. The trace-free tangential block rotates through twice the angle and reflections exclude a quarter turn of the vector. Transitivity makes the coefficients constant. Thus $\prj Q_T=\alpha Q_T+\beta W_T$. Orthogonality to $W_T$ forces $\beta=0$ and projection gives $\alpha\in\{0,1\}$. As $Q$ is one such $Q_T$ and $\|Q\|^2=1/5-1/9=4/45$, the scalar front is either $V/\sqrt3$ or at least $V\sqrt{3/5}$.
+
+\sub{Two sharp examples}
+Let $\Hh_1$ be the space of (13) and $\Hh_2$ its direct sum with the five $Q_T$ modes. All additional modes are radial, leaving the full electromagnetic response unchanged. In $\Hh_2$, multiplication by $\mu$ followed by projection has the following radial blocks in the $z$ direction.
+\[
+ \begin{pmatrix}0&1/\sqrt3&0\\1/\sqrt3&0&2/\sqrt{15}\\0&2/\sqrt{15}&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&1/\sqrt5\\1/\sqrt5&0\end{pmatrix}^{\oplus 2},
+ \qquad 0_{2\times2}.
+\]
+The first block is the familiar three-node Gauss--Legendre compression [11]. Its basis consists of $n$ times $1,\sqrt3\mu,\sqrt5(3\mu^2-1)/2$. The next pairs use $\sqrt3 n_i,\sqrt{15}n_i\mu$ for $i=x,y$ as radial coefficients. The remaining quadratics have azimuthal order two. Integrating with $\ang{\mu^2}=1/3$, $\ang{\mu^4}=1/5$ and $\ang{n_x^2\mu^2}=1/15$ gives the displayed entries. The scalar response in $\Hh_2$ is therefore
+\[
+ \tfrac49+\tfrac59\cos(V\sqrt{3/5}\,|k|t),
+\]
+since the second moment is $1/3$. The fastest characteristics in the two models are $V/\sqrt3$ and $V\sqrt{3/5}$. They bound the energy flux per unit density in every direction and are attained by scalar shells. Local skew exchanges add no flux.
+
+\pg{10\quad IDENTIFICATION AND LIMITS}{What even a complete record can miss}
+\textbf{Proposition 3.} For $\Hh_1,\Hh_2$ with the symmetric contacts of (14), any electrical policy as specified below produces the same record law. With equal prior probabilities no such policy identifies the model with success above one half.
+
+\textit{Proof.} Allow conserved electric drives and gate controls based on past readings of $E,B,\rho,j,w_1$. Give initial electrical data, calibration, random seeds and exogenous sensor noise the same joint law. Exclude direct access to the label, radial state, $w_0$ or individual contacts. Radial and tangential fields are orthogonal and (14) preserves the split. The accessible equations therefore agree. Couple common inputs identically. Equal histories imply equal next actions and observations, including silence and stopping. Induction proves the claim for finite policies. For continuous feedback require a unique measurable closed-loop solution, including continuation at any accumulation of control times. \done
+
+\sub{If the laws agree only approximately}
+Let $\Delta=V(\sqrt{3/5}-1/\sqrt3)$ and let $\delta$ be the total variation distance between the two complete record laws under one policy. With equal priors the optimal identification accuracy is $(1+\delta)/2$ by choosing the larger density relative to the sum of the laws. Every estimate of the fastest speed has worst-case mean absolute error at least $\Delta(1-\delta)/2$. Indeed the common part, with density the minimum of the two, has mass $1-\delta$. On it the two errors sum to at least $\Delta$ by the triangle inequality. For identical laws the midpoint attains the bound.
+
+Both models have scalar speeds above their common Maxwell speed. The ambiguity concerns the size of the excess. Without the mobility assumption, retaining $S,X,Y$ alone gives the same electric records and a scalar with no spatial transport ($\dot s=-g w_0$ with contacts). Then the fastest signal travels at $V/2$.
+
+\sub{Which controls can be used to time a signal?}
+A propagation test also requires causal controls. Otherwise the controller itself could carry the signal. We use prescribed, bit-independent schedules or local controls whose messages, triggers and feedback obey the comparison cone. Appendix A uses prescribed gates.
+
+\sub{A speed inside the apparent gap}
+The gap in Section 9 applies to the $S$-to-$S$ response. To see the limitation, enlarge $\Hh_1$ by all radial functions $nY_{\ell m}(n)$ of spherical harmonic degrees $\ell=3,4,5$, omitting degree two. Tangential readouts still satisfy both Gauss identities. Multiplication by $n_z$ changes radial degree by one, so the scalar sector remains closed with front $V/\sqrt3$.
+
+The normalised harmonic recurrence [10, eqs.~(58)--(59), spin zero] couples degrees $\ell-1$ and $\ell$ with magnitude $\sqrt{(\ell^2-m^2)/(4\ell^2-1)}$. Both added couplings peak at $m=0$, at $4/\sqrt{63}$ and $5/\sqrt{99}$. The zero-diagonal block has largest eigenvalue
+\[
+  \sqrt{\frac{16}{63}+\frac{25}{99}}=\sqrt{\frac{39}{77}} .
+\]
+Thus $1/\sqrt3<\sqrt{39/77}<\sqrt{3/5}$. This mode lies inside the gap, has zero scalar weight and leaves every permitted electrical observation unchanged.
+
+\pg{10.1\quad SHORT-DISTANCE LIMITS}{Does the first arrival survive refinement?}
+The preceding conclusions assume that the projected equation holds at every wavelength. A reversible discrete system can agree with the long-wavelength evolution and give a different first arrival. This example separates convergence of Fourier modes from convergence of the support boundary.
+
+\sub{The order of taking a limit and locating a front}
+A discrete update can reproduce (13) at fixed wave vector while changing the earliest response. Take the 30 directions $n=d/3$ with $d\in\mathbb Z^3$, $|d|=3$. Give each axial direction weight $52/960$ and each signed permutation of $(2,2,1)$ divided by three weight $27/960$. Inversion and cubic symmetry reproduce all moments through degree three. Dot products of the ten basis functions reduce to degree at most two on the sphere, so the streaming matrices agree exactly.
+
+At a lattice site reflect the 90 components by $R=2\prj-I$, then stream along each direction by $V\tau n$ in one tick $\tau$. The lattice spacing is $V\tau/3$. With $D=\diag(V n\cdot k)$ repeated over vector components, two steps give $e^{-i\tau D}e^{-i\tau RDR}$. At fixed $k$ the limiting generator $(D+RDR)/2$ agrees with the projected one on $\Hh$.
+
+At the positive $z$-axis tip after $m\ge1$ ticks only one path contributes. The local diagonal block of $\prj$ at that direction is $w\diag(3,3,4)$ by summing the ten basis outer products, with $w=13/240$. Thus the $S$ and $X_{\ee_x}$ input-to-output coefficients there are
+\[
+   w(-17/30)^{m-1},\qquad (3w/2)(-27/40)^{m-1}.
+\]
+Both axial fronts reach $V$. Both tip amplitudes vanish with refinement at fixed distance. This control does not impose a new discrete Gauss identity. Its lesson is that convergence at fixed frequency need not preserve the first point of support.
+
+\sub{Why fixed-frequency convergence is insufficient}
+The reflection is orthogonal in the weighted angular norm, and streaming is a permutation of the spatial data. Thus each update is invertible and norm preserving. Expanding one pair of steps at fixed $k$ gives $I-i\tau(D+RDR)+O(\tau^2\|D\|^2)$. The error estimate is not uniform when $|k|$ increases as $1/\tau$. On the retained space, $Rf=f$ and $(D+RDR)f/2=\prj Df$, giving exactly the continuum generator there.
+
+For the tip calculation, the first reflection leaves an input in the retained space unchanged. To advance by the full axial step on every tick, the path must remain on the positive axial link. Each subsequent reflection therefore contributes only the same-link block $2w\diag(3,3,4)-I$. Projecting its radial or transverse component onto the original test gives the two displayed coefficients.
+
+\panel{mist}{\textbf{Three quantities to distinguish.} The discrete axial support reaches $V$ at every spacing. The amplitude at the tip decreases exponentially in the number of steps. A receiver with fixed noise can lose that contribution in the limit. None of these facts alone determines the time of its first reliable decision.}
+
+\pg{11\quad CONCLUSION}{Which measurement would settle the question?}
+An optical record alone cannot establish a universal speed limit. Recorded Analysis \citebook\ asks which answers agree across all models giving the same record. Formally, a target $Q$ is determined by $R$ exactly when $R(x)=R(y)$ implies $Q(x)=Q(y)$. The common answer then defines a function of $R$. Robust recovery also requires control of nearby records.
+
+\sub{Insufficient samples}
+In a lossless oscillator model with unknown $A$ and at most $N$ resonances, $2N+1$ exact scalar conditions suffice in the worst case, including the static reading. Deterministic adaptive sampling cannot reduce the count. At finite precision an arbitrarily high resonance can conceal a fixed front difference if its spectral weight is allowed to grow. Conversely, the one-reading threshold in Section 4 can certify an ordering when an independent spectral budget is available.
+
+If the squared resonance frequencies have a finite upper bound, Theorem 3 gives the unique optimal placement of $2N$ positive samples for a specific error criterion. Those samples have the same sharp amplification constant for $A$ as the entire observed band. This equality concerns uniform errors in function values, with exact static calibration and no minimum pole spacing. It does not imply identical finite-error uncertainty sets. A speed estimate also needs control of $A$ away from zero, since the derivative of $A^{-1/2}$ is unbounded there.
+
+\sub{An inaccessible field}
+Increasing the number of electrical samples cannot identify a sector that is exactly decoupled from all permitted observations. The two projections in Section 9 assume a preferred time, the law (9), exact Gauss identities and a mobile scalar. Both have a faster scalar than their Maxwell sector. The ambiguity concerns the size of that excess. If mobility is dropped, the same observations also permit a stationary scalar. In the smaller mobile model the speed excess is $2/\sqrt3-1\simeq15.47\%$, a reduction in transit time of $1-\sqrt3/2\simeq13.40\%$ over a common path.
+
+Appendix A shows what extra access would mean for a local receiver. A late observation window can miss a faster signal completely. A detector response therefore cannot be interpreted as a front measurement without a model of its coupling, timing and sensitivity.
+
+\panel{mist}{\textbf{What would a violation require?} If $\alpha=\cg/\cv$, the smaller model gives $\vs/\cv=2\alpha/\sqrt3$. Its scalar beats vacuum light only if $\alpha>\sqrt3/2$. This calculation establishes neither that calibration nor a physical channel. If all influences respect the vacuum light cone, an observer outside the cone of a fresh, independent fair bit has the same record law for either value. Every local decoder then succeeds with probability $1/2$.}
+
+\pg{A1\quad SUPPLEMENTARY MODEL}{What access does the receiver need?}
+The optical inverse results require no neutral detector. This appendix asks how a hypothetical local probe could distinguish the two projections. We first use $\Hh_1$ and return to $\Hh_2$ in A5.
+
+\sub{The charged channel}
+Put $-j$ in the $E$ equation of (11), imposing $\nabla\cdot E=\rho$ and $\nabla\cdot B=0$ initially. Charge conservation preserves both constraints. In units of electric permittivity one, write $B=\cg\nabla\times A$ and $E=-\dot A-\nabla A_0$. These are unchanged by $(A,A_0)\mapsto(A+\nabla\chi,A_0-\dot\chi)$. The free radiative modes have two transverse polarisations.
+
+In Lorenz gauge, $\nabla\cdot A+\dot A_0/\cg^2=0$, the potentials are retarded convolutions of $(\cg^2\rho,j)$ with $\delta(t-r/\cg)/(4\pi\cg^2r)$. Differentiation cannot give earlier support. A compact electric polarisation with $j=\dot P$ and $\rho=-\nabla\cdot P$ supplies a witness. In the point limit $P=d\,q(t)\delta_0$ with $d$ perpendicular to the observation direction, $E$ contains $-d\,q''(t-r/\cg)/(4\pi\cg^2r)$. Lower derivatives cannot cancel this distributional front. Smooth compact approximations approach it arbitrarily closely.
+
+\sub{The neutral channel requires its own access}
+At each participating point let $w_\pm$ be two local real memories, $w_0=(w_++w_-)/\sqrt2$ and $w_1=(w_+-w_-)/\sqrt2$. For a fixed unit vector $d$ and a prescribed local switching rate $g$ of inverse-time dimension, take
+\[
+\begin{aligned}
+ \dot w_\pm&=g(s\pm d\cdot E)/\sqrt2,&
+ \dot s&=-\vs\nabla\cdot u-gw_0,\\
+ \dot E&=\cg\nabla\times B-gd w_1,&
+ j&=gd w_1,\qquad\dot\rho=-\nabla\cdot j .
+\end{aligned}                                                        \tag{14}
+\]
+Here $\vs=V/\sqrt3$ in $\Hh_1$. In $\Hh_2$ use (9) for the full radial field and add $-gw_0$ in the $S$ slot. The coefficient of $-\nabla\cdot u$ stays $V/\sqrt3$. Coupling to the quadrupole raises the front speed to $V\sqrt{3/5}$. Adding and subtracting gives $\dot w_0=gs$ and $\dot w_1=g\,d\cdot E$. The exchange terms conserve energy including $(w_0^2+w_1^2)/2$. The even and odd systems decouple. The odd-sector flux is bounded by $\cg$ times its energy density, excluding earlier electric influence by the backward-cone estimate.
+
+\sub{The zero-coupling control}
+A purely radial disturbance leaves $E,B,w_1$ unchanged. A conserved electric drive leaves the radial field and $w_0$ zero if both start at zero. In $\Hh_2$ this includes all five quadrupole components. A nonzero quadrupole can feed $s$ through $u$ even when $s,u,w_0$ initially vanish. Setting either neutral gate to zero removes all bit dependence from the recorded statistic $Y+Z$ below. An uncoupled detector can miss a passing scalar wave. The best fair-bit guess then succeeds with probability $1/2$.
+
+\panel{rose}{\textbf{The price of the separation.} We assume that the source can prepare the sum and the receiver can measure it independently. A purely electric source and a purely electric receiver in the symmetric linear system cannot use this neutral path. No physical contact with the stipulated properties has been identified.}
+
+\pg{A2\quad INPUT AND DEADLINE}{A local record with an explicit deadline}
+Use dimensionless model units with $\cg=1$, $\vs=2/\sqrt3$. The source and receiver occupy disjoint balls of radius $R=0.1$, centre separation $L=20$ and volume $\Om=4\pi R^3/3$. Divide each indicator by $\sqrt\Om$ to obtain unit $L^2$ profiles $h_S,h_D$. Initially all fields and contacts vanish.
+
+\sub{Preparation and acquisition}
+At time zero choose a fair sign $\sigma=\pm1$ at the source centre, independently of all preparation, clocks and background variables. Carry it locally at unit speed, preparing $w_0=\sigma h_S$ by time $0.1$. The stored energy is $1/2$. The gate schedule is independent of the sign. With $t_*=L/\vs=10\sqrt3$ and $\gamma=0.02$, apply the following rates in their respective balls and zero elsewhere.
+\[
+ g_S=\gamma\,\mathbf1_{[0.2,0.4]}(t),\qquad
+ g_D=\gamma(t_*+0.6-t)\mathbf1_{[t_*,t_*+0.6]}(t).                  \tag{15}
+\]
+The detector ramp is written in dimensionless time. After switch-off, obtain $Y=(h_D,w_0)_{L^2}$ by collecting the local memories. Allow $0.1$ for collection and $0.2$ for processing and irreversible writing. Observe $Y+Z$. The reference noise $Z\sim\mathcal N(0,10^{-18})$ is independent of the bit and apparatus. Its standard deviation $10^{-9}$ is set equal to the magnitude of the calculated leading signal for illustration. There is no measured noise budget. Guess $+1$ for a negative result and $-1$ otherwise. We assume no hardware faults. These stipulations include the readout latency but leave the controller energy unspecified.
+
+\sub{The latest possible decision}
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Event or bound} & \textbf{Model time from bit choice}\\\midrule
+Source gate (choice at time zero) & $0.200000$ to $0.400000$\\
+Direct scalar arrivals (outward bounds) & $17.347302$ to $17.893714$\\
+End of receiver gate & $17.920508\ldots$\\
+Latest irreversible decision & $18.220508\ldots$\\
+Conservative Maxwell deadline, $(L-2R)/\cg$ & $19.800000$\\\midrule
+\textbf{Nominal model margin} & $\mathbf{1.579491\ldots}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For every pair of source and detector points the arriving source edges have offsets from $t_*$ between $0.2-2R/\vs$ and $0.4+2R/\vs$. Both lie inside the ramp. Independent gate translations of up to $0.01$ each give a relative shift of at most $0.02$, below the endpoint clearance $0.02679\ldots$. The latest lock then moves to $18.230508\ldots$, leaving a margin greater than $1.56949$. All other timing and geometry inputs are exact in this example. In the zero-coupling control the same clock, ramp schedule and noise give no advantage. Delaying the entire source pulse until after the detector closes likewise returns chance performance.
+
+\sub{Decision criterion}
+For earliest influence $t_S^-$, minimum separation $d_{\min}$ and latest local lock $t_D^+$, require $t_S^-+d_{\min}/\cg-t_D^+>0$. The two balls contain the entire apparatus, including the writer. Each guess uses local data alone. A timeout is assigned $-1$. The numerical bound assumes the stated latencies hold on every trial, so this fallback is unused. It compares with the model's Maxwell front.
+
+\pg{A3\quad OPERATOR ESTIMATE}{Controlling all exchange histories}
+We start after local preparation and before either gate opens. In the neutral sector use the Hilbert space
+\[
+ \mathcal K=L^2(\R^3,\R^4)\oplus L^2(S_0)\oplus L^2(D_0)
+\]
+for the field $(s,u)$ and stationary source and detector memories on disjoint balls $S_0,D_0$. Write $\iota_j$ for extension by zero of a memory into the scalar field slot. Its adjoint restricts the scalar component. The free group $U(t)$ acts by the Fourier multiplier from (13) on fields and by the identity on memories. The multiplier is unitary on the complexification and strongly continuous by dominated convergence. It preserves real fields. Its skew-adjoint generator has the maximal Fourier domain $\{f:|\,\mk_k\widehat f\,|\in L^2\}$ on the neutral block, with arbitrary memory data.
+
+\sub{Bounded, time-dependent perturbations}
+For $j=S,D$, the exchange of (14) acts on field $f$ and memory $w_j$ as
+\[
+ B_j(t)(f,w_j)=(-\iota_j g_j(t)w_j,\quad g_j(t)\iota_j^*f)
+\]
+and vanishes on the other memory. Real multiplication by $g_j$ gives $B_j^*=-B_j$ and $\|B_j(t)\|\le\|g_j(t)\|_\infty$. Put $B=B_S+B_D$, $K(t)=U(-t)B(t)U(t)$. For the bounded gates (15), $t\mapsto K(t)y$ is strongly measurable for each vector $y$, and $\|K(t)\|=\|B(t)\|$ is integrable. In the interaction representation the mild solution obeys
+\[
+ y(t)=y(0)+\int_0^t K(r)y(r)\dd r .
+\]
+Iteration on each vector gives a convergent ordered series. Its order-$m$ norm is at most $(\int_0^t\|B(r)\|\dd r)^m/m!$ by integration over the ordered simplex. Absolute convergence gives existence and the integral inequality for the difference gives uniqueness. Skew-adjointness keeps the norm fixed by differentiation almost everywhere. No differentiability of the indicator profiles is needed.
+
+\sub{Exact parity restriction}
+\textbf{Proposition 4.} Let $A_j=\int\|g_j(t)\|_\infty\dd t$. With source gate wholly before detector gate and normalised profiles, the recorded noiseless amplitude obeys
+\[
+ |Y-Y_2|\le \sinh A_S\,\sinh A_D-A_S A_D=:E_* .                      \tag{16}
+\]
+\textit{Proof.} Conjugation by $U$ preserves the off-diagonal field--memory structure. An even number of source factors leaves the input in the source memory, which every detector factor kills. Zero detector factors have zero overlap with the output. An arriving field needs an odd number of detector factors. Thus only odd counts $j,k$ at the respective ends contribute. The two ordered simplices separate, bounding each such contribution by $A_S^j A_D^k/(j!k!)$. Remove the $(1,1)$ term $Y_2$ and sum. \done
+
+\pg{A4\quad RESPONSE AND NOISE}{From the retarded kernel to a decision}
+Let $a=0.2$, $b=0.4$, $\tau=|x-y|/\vs$. For two distinct points the $\Hh_1$ scalar propagator in Section 8 is $\delta'(t-\tau)/(4\pi\vs^2|x-y|)$. In distributions,
+\[
+ \delta'(\,\cdot-\tau)*\mathbf1_{[a,b]}
+    =\delta(\,\cdot-a-\tau)-\delta(\,\cdot-b-\tau).
+\]
+Both supports stay inside the ramp. Under shifts, take $a,b$ to be the shifted source endpoints and translate the ramp too. Hence pairing with $g_D$ gives $g_D(a+\tau)-g_D(b+\tau)=\gamma(b-a)$. One can multiply the ramp by a smooth cutoff equal to one on the possible arrivals and supported strictly inside the ramp. The pairing is unchanged. The source supplies a further factor $-\sigma\gamma$.
+
+After temporal pairing the spatial kernel is bounded on the product of the disjoint balls. Smooth temporal approximants converge in integrated multiplier norm for each gate, so the order-two matrix element converges by the norm estimate in A3. Spatial profiles can be approximated in $L^2$ with the same clearance. Applying the harmonic mean-value property to each ball gives
+\[
+ Y_2=-\frac{\sigma(b-a)\gamma^2}{4\pi\vs^2}
+       \iint\frac{h_S(x)h_D(y)}{|x-y|}\dd^3x\dd^3y
+ =-\frac{\sigma(b-a)\gamma^2R^3}{3\vs^2 L}=-\sigma\,10^{-9}.        \tag{17}
+\]
+This is second order in the exchange rate, with one interaction at each end.
+
+\sub{Sensitivity to readout bias and noise}
+For $A_S=0.004$, $A_D=0.0036$, (16) gives $E_*<6.951\times10^{-11}$. By linearity write $Y=-\sigma m$ with $10^{-9}-E_*\le m\le10^{-9}+E_*$. Condition on any allowed bit-independent gate shifts. For independent noise $Z\sim\mathcal N(\mu,\nu^2)$ and the fixed zero threshold, averaging the fair signs gives
+\[
+ p(m)=\tfrac12\left[\Phi((m-\mu)/\nu)+\Phi((m+\mu)/\nu)\right],        \tag{18}
+\]
+where $\Phi$ is the standard normal distribution function. This increases with $m$ for $\nu>0$. The endpoints give the following conservative bounds, rounded outwards. A5 sharpens the first row using the known geometry.
+\begin{center}\small\renewcommand{\arraystretch}{1.00}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$\mu/10^{-9}$ & $\nu/10^{-9}$ & \textbf{Lower bound} & \textbf{Upper bound}\\
+\midrule
+0 & 1 & 0.82394 & 0.85758\\
+0 & 2 & 0.67912 & 0.70359\\
+0 & 10 & 0.53706 & 0.54259\\
+1 & 1 & 0.72276 & 0.75423\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A large unknown bias can drive this decoder to chance. Equation (16) controls deterministic field backreaction alone. It provides no bound on instrument noise, drift, losses, leakage or missed deadlines.
+
+\sub{A calibration that can erase the entire advantage}
+Suppose the receiver sees $\lambda Y+Z$ with unknown fixed polarity $\lambda=\pm1$ and no calibration. Averaging the polarities equally makes both input laws identical. For every one-shot rule at least one polarity gives accuracy at most $1/2$. Random guessing attains this guarantee. If an independent marker reports the polarity before commitment with symmetric error $q$, sign correction in centred noise gives accuracy $(1-q)p+q(1-p)$. A later marker cannot help.
+
+
+\pg{A5\quad WHAT THE GATE CAN SEE}{A tighter bound and a missed arrival}
+The estimate in A3 ignores the distance between the balls. We now use it, following the earlier spatial estimate [5]. Let $I=[u_0,u_1]$ and $J=[d_0,d_1]$ be the shifted gates of lengths $\ell=0.2$ and $D=0.6$. Evolve the input forwards across $I$ and the unit readout backwards across $J$, starting each from zero field at its outer endpoint. Write $m_S(u)$ and $m_D(t)$ for their memory components, extended by zero off the balls.
+
+\sub{One crossing, with all local exchanges included}
+At any time $u_1<t_0<d_0$ between the gates their inner product equals $Y$ by unitarity. The two remaining memories have disjoint support. Duhamel's formula for the field parts gives
+\[
+ Y=-\gamma^2\int_I\!\int_J (d_1-t)
+ \langle m_D(t),C(t-u)m_S(u)\rangle\dd t\dd u ,
+\]
+where $C$ is the free scalar-to-scalar block. Forward emission has a minus sign. Backward propagation reverses the sign at the detector. In each gate, the memory norm is at most one. Integrating the field drive bounds its norm by the cumulative gate area from the zero-field endpoint. Integrating the memory equation once more gives
+$\int\|\dot m_j\|_2\dd t\le A_j^2/2=:\delta_j$.
+
+In $\Hh_1$, expand $m_S$ about $\sigma h_S$ and $m_D$ about $h_D$ by integrating their derivatives. Fubini gives four terms on rectangles $[q,u_1]\times[d_0,z]$. For $r=|x-y|$, the time-integrated kernel without $-\gamma^2$ is
+\[
+ \frac{H_z(q+r/\vs)-H_z(u_1+r/\vs)}{4\pi\vs^2r},
+ \qquad H_z(t)=(d_1-t)\mathbf1_{[d_0,z]}(t).
+\]
+This follows by the distribution identity in A4. Truncation at $z$ causes no ambiguity. Convolve the truncated detector ramp with nonnegative smooth unit-mass mollifiers. This converges in $L^1$ in time and yields almost everywhere convergence of the spatial kernels, since endpoint spheres have zero volume. The bound $2D/(4\pi\vs^2(L-2R))$ dominates the approximants. Both arguments lie inside the full ramp. The numerator is between zero and $D$, and at most $\ell$ if $z=d_1$. Each spatial operator norm is at most the kernel supremum times $\Om$ by Cauchy--Schwarz.
+
+The constant term is (17). Dividing the remaining three bounds by $m_*=10^{-9}$ gives
+\[
+ \frac{|Y-Y_2|}{m_*}\le
+ \frac{L}{L-2R}\left[\delta_S+\frac{D}{\ell}\delta_D(1+\delta_S)\right]
+ =:\eta<2.772\times10^{-5}.
+\]
+Thus $\Phi(1-\eta)\le p\le\Phi(1+\eta)$ for the centred reference noise, giving $0.84133803<p<0.84135146$. This narrows the calculation at a stipulated noise level.
+
+\sub{Why the faster model gives silence}
+In $\Hh_2$ the stationary term in Section 9 cannot cross the gap. The latest moving shell passes by $0.41+20.2/(2\sqrt{3/5})<13.45$. The earliest detector opening exceeds $17.31$. Hence the kernel between gates vanishes and $Y=0$ exactly. With the centred reference noise, a known positive input and a threshold $-m_*(1-\eta)/2$ distinguish the models with accuracy at least $\Phi((1-\eta)/2)>0.69145$ for either label, choosing $\Hh_1$ below threshold. This test assumes access to $w_0$. A4 estimates an unknown input. Exact silence relies on the sharp three-dimensional shell and compact gates. Dispersion, scattering or lingering coupling can spoil it.
+
+\pg{A6\quad ACCESS AND FAILURE MODES}{What the idealised calculation leaves out}
+\sub{One causal realisation of the spatial integral}
+The collection budget in A2 assumes ideal access throughout a ball in $\Hh_1$. At detector switch-off transfer $W=\mathbf1_{D_0}w_0$ locally into the initial velocity of a separate unit-speed wave $u_c$ with zero displacement. At the detector centre $x_D$, the three-dimensional spherical mean formula yields
+\[
+ u_c(x_D,t)=\frac{t}{4\pi}\int_{S^2}W(x_D+tn)\dd\Omega,\qquad
+ Y=\frac{4\pi}{\sqrt{\Om}}\int_0^R t\,u_c(x_D,t)\dd t .
+\]
+The second equality follows by spherical integration. For $L^2$ data the radial average defines this trace for almost all $t$ by Fubini, and the integrated functional extends by Cauchy--Schwarz. This construction needs an auxiliary wave, ideal transfer and an integrator. It makes the time $R$ causally consistent. No hardware precision or controller cost follows from it.
+
+\sub{A signed cross response}
+Break the symmetry of (14) by multiplying each contact and its backreaction by $1\pm\epsilon$. For $e=d\cdot E$, let $D_\epsilon$ be the symmetric $2\times2$ matrix with unit diagonal and off-diagonal $\epsilon$. The drive is $gD_\epsilon(s,e)^\top$ and $j_D=g_Dd(\epsilon_Dw_0+w_1)$. For constant rates on disjoint balls, zero initial memory and Laplace frequency $p>0$, field feedback is $-g^2D_\epsilon^\top D_\epsilon(s,e)^\top/p$.
+
+In $\Hh_1$, take an incident $e_S$ as input and $d\cdot j_D$ as output. The cross factors are $-2g_S^2\epsilon_S/p$ and $+2g_D^2\epsilon_D/p$. At $r>0$ the free scalar factor between them is $p e^{-pr/\vs}/(4\pi\vs^2r)$. The scalar term of order $g_S^2g_D^2$ is
+
+\[
+ -\frac{4g_S^2g_D^2\epsilon_S\epsilon_D}{4\pi\vs^2r}
+            \frac{e^{-pr/\vs}}{p}.                                     \tag{19}
+\]
+
+The output current enters $\dot E$ with the opposite sign. In $\Hh_2$ replace $\vs$ by $V\sqrt{3/5}$ and multiply (19) by $5/9$. The stationary part has no support at $r>0$.
+
+For a concrete conserved drive let $f$ and $\chi$ be nonnegative smooth spatial and temporal bumps in a small source and a short time window. Prescribe incident fields $E=d f\chi'$ and $B=-\cg\nabla\times(df)\chi$. Then $\rho_{\rm ext}=\nabla\cdot E$ and $j_{\rm ext}=\cg\nabla\times B-\dot E$ obey continuity. Convolving the signed step in (19) with $\chi'$ gives a delayed copy of $\chi$ times a signed constant. Choose fixed nonzero imbalance signs and a nonnegative test with nonzero overlap after scalar arrival but before direct model light. Small enough supports permit such a gap. The leading integral is nonzero. The ordered expansion is analytic on a finite window, so scaling both gates down together preserves a nonzero response for sufficiently small nonzero scaling. This tests support in a system outside Proposition 3. It supplies no noise guarantee.
+
+\sub{An independent timing ambiguity}
+An onset model $T_i(L)=b_i+L/v_i$ with fixed $b_i$ gives the neutral-to-light slope ratio $\sqrt3/2$ for the minimal model. Yet equal unit speeds and a neutral delay $b_s-(1-\sqrt3/2)L$, kept positive over the tested range, give the same ratio at every baseline. Independent bounds on distance-dependent delays are essential. Varying the baseline alone does not remove this ambiguity.
+
+\pg{RESEARCH RECORD}{Verification and disclosures}
+\sub{Provenance and scope}
+This paper applies the record criterion of \citebook\ and develops the projected models and spatial estimate of [5]. The inverse problem, adaptive argument and optimal design are separate from that earlier work. We make no priority claim. All figures are mathematical examples. No experimental data were collected.
+
+\sub{Reproducibility}
+The archive includes the \LaTeX{} source and four programs. \texttt{verify.py} checks interpolation, spectra, timing and probability bounds. \texttt{optimal.py} tests sampling constants and positive model pairs. \texttt{receiver.py} checks the radial blocks and integrates the direct response over both balls for nine pairs of gate shifts. \texttt{independent.py} tests the polynomial bound without the predicted nodes. The technical supplement gives a finite-error example and details of the receiver checks.
+
+\sub{How the numerical checks challenge the bound}
+The positive-model test in \texttt{optimal.py} fixes $P=2$, $Z=1$ and places $p_j=2-(n-j+1)h$ for $j=1,\ldots,n$. At the optimal nodes the discrepancy after normalisation has the form in Section 5.2. The envelope $\prod_j(P-x)/(p_j-x)$ increases on the band and $q(b)=1$. Thus the maximum occurs at $Z$. With $N=2$ the ratio of the achieved full-band amplification to $K$ is
+\[
+  \prod_{j=1}^4(1-jh).
+\]
+At $h=10^{-3},10^{-5},10^{-7}$ the ratios are approximately $0.990035$, $0.999900$ and $0.999999$. The archive checks both the partial fractions and the factored expression at 160 decimal digits of working precision. The model pairs remain on opposite sides of $\theta=3/4$.
+
+The program \texttt{independent.py} represents a polynomial as $u$ times a linear combination of shifted Legendre polynomials of degrees $0$ to $n-1$, with $u=y/b$. It maximises the value at $u=-1/b$ subject to absolute values at most one on grids of 513, 2\,049 and 8\,193 points in $[0,1]$. Each finest grid agreed with (7b) within five parts per million. These finite constraints relax the continuum problem. Sharpness in the oscillator class still requires a positive-pole construction.
+
+\sub{Author and competing interests}
+Adam Anthony Rogers framed the research question, specified the timing and readout criteria and directed the revision. The author founded Quotiens and has disclosed provisional patent applications concerning measurement and information processing.
+
+\sub{Use of AI}
+OpenAI ChatGPT and Codex assisted with mathematical development, proof construction, literature searches, code, figures and text. Separate AI assessments and a critique from Google Gemini informed the revisions. The optimal design conjecture arose in an AI assessment. No human peer review or experimental confirmation is claimed.
+
+\pg{SOURCES}{References}
+References [1--3, 6, 7] cover interpolation and dispersion, [8, 9] optimal design and [4, 10, 11] angular transport. The projected examples build on [5]. Reference [12] gives the general test for what a record determines.
+
+\begingroup\normalsize\setlength{\parskip}{7pt}\raggedright
+\refitem{1}{D. S. Lubinsky. \link{https://lubinsky.math.gatech.edu/Research\%20papers/SpuriousSavannahSurveyFeb262018.pdf}{The spurious side of diagonal multipoint Pad\'e approximants}. In M. Abell et al., eds., \emph{Topics in Classical and Modern Analysis}, 241--259 (Birkh\"auser, 2019). See \S1 of the linked author manuscript.}
+
+\refitem{2}{M. Cassier and P. Joly. \link{https://arxiv.org/abs/2504.00239}{An operator approach to the analysis of electromagnetic wave propagation in dispersive media. Part 1: general results}. arXiv:2504.00239 (2025), \S3.}
+\refitem{3}{Y. Grabovsky. \link{https://doi.org/10.1137/21M1392279}{Reconstructing Stieltjes functions from their approximate values: a search for a needle in a haystack}. \emph{SIAM J. Appl. Math.} \textbf{82}(4), 1135--1166 (2022).}
+
+\refitem{4}{B. Seibold and M. Frank. \link{https://doi.org/10.1145/2590808}{StaRMAP---A second order staggered grid method for spherical harmonics moment equations of radiative transfer}. \emph{ACM Trans. Math. Softw.} \textbf{41}, art. 4 (2014).}
+
+\refitem{5}{A. A. Rogers. \emph{Identical electromagnetic records with different maximum signal speeds}. Version 1, 27 December 2026, \S\S11 and 14--17. \doi{10.5281/zenodo.25709119}. Source of the paired models and spatial estimate.}
+
+\refitem{6}{J. Gilewicz, M. Pindor, J. J. Telega and S. Tokarzewski. \link{https://doi.org/10.1016/j.cam.2003.12.051}{$N$-point Pad\'e approximants and two-sided estimates of errors on the real axis for Stieltjes functions}. \emph{J. Comput. Appl. Math.} \textbf{178}, 247--253 (2005).}
+\refitem{7}{H. Shim, F. Monticone and O. D. Miller. \link{https://doi.org/10.1002/adma.202103946}{Fundamental limits to the refractive index of transparent optical materials}. \emph{Adv. Mater.} \textbf{33}, 2103946 (2021). See \link{https://arxiv.org/pdf/2103.15697}{supplementary equations (18)--(22)}.}
+\refitem{8}{H. Dette, V. B. Melas and P. Shpilev. \link{https://doi.org/10.1016/j.spl.2020.108992}{A note on optimal designs for estimating the slope of a polynomial regression}. \emph{Stat. Probab. Lett.} \textbf{170}, 108992 (2021). See \link{https://arxiv.org/pdf/2009.08853}{equations (2.1)--(2.2)}.}
+\refitem{9}{H. Dette, V. B. Melas and A. Pepelyshev. \link{https://doi.org/10.1214/009053604000000382}{Optimal designs for a class of nonlinear regression models}. \emph{Ann. Statist.} \textbf{32}(5), 2142--2167 (2004), \S4.}
+\refitem{10}{W. Hu and M. White. \link{https://doi.org/10.1103/PhysRevD.56.596}{CMB anisotropies: Total angular momentum method}. \emph{Phys. Rev. D} \textbf{56}, 596 (1997). See \link{https://arxiv.org/pdf/astro-ph/9702170}{equations (58)--(59)}.}
+\refitem{11}{C. Hauck and R. G. McClarren. \link{https://doi.org/10.1137/090764918}{Positive $P_N$ closures}. \emph{SIAM J. Sci. Comput.} \textbf{32} (2010), discussion following equation (10).}
+\refitem{12}{\hypertarget{book}{}A. A. Rogers. \emph{Principles of Recorded Analysis}. Third edition. Quotiens Press (2026), Vol. I, The theory of records. Zenodo. \doi{10.5281/zenodo.25706431}.}
+\endgroup
+\label{lastpage}
+\end{document}
