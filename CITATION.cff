@@ -6,10 +6,10 @@ authors:
   - family-names: Rogers
     given-names: Adam Anthony
     affiliation: "Swanson Reed, Fort Worth, Texas, USA"
-version: "2"
-date-released: 2026-12-28
+version: "4"
+date-released: 2026-12-31
 license: CC-BY-4.0
-url: "https://zenodo.org/records/25730568"
+url: "https://zenodo.org/records/25858615"
 preferred-citation:
   type: report
   title: "Must light set the speed limit for information?"
@@ -22,7 +22,7 @@ preferred-citation:
     name: "Quotiens Press"
   year: 2026
   month: 12
-  version: "2"
-  date-released: 2026-12-28
-  doi: "10.5281/zenodo.25730568"
-  url: "https://doi.org/10.5281/zenodo.25730568"
+  version: "4"
+  date-released: 2026-12-31
+  doi: "10.5281/zenodo.25858615"
+  url: "https://doi.org/10.5281/zenodo.25858615"
