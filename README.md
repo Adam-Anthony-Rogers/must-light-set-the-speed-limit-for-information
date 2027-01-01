@@ -1,5 +1,23 @@
 # Must light set the speed limit for information?
 
+**Quotiens Research Series · Zenodo v4 · manuscript revision 12**  
+Adam Anthony Rogers · Quotiens Press · Edition dated **31 December 2026**
+
+[Latest GitHub release](https://github.com/Adam-Anthony-Rogers/must-light-set-the-speed-limit-for-information/releases/tag/v4) · [Zenodo DOI 10.5281/zenodo.25858615](https://doi.org/10.5281/zenodo.25858615)
+
+[Read the PDF](https://github.com/Adam-Anthony-Rogers/must-light-set-the-speed-limit-for-information/releases/download/v4/Quotiens-Research-Series-Light-N12-v12.pdf) · [LaTeX source](https://github.com/Adam-Anthony-Rogers/must-light-set-the-speed-limit-for-information/releases/download/v4/Quotiens-Research-Series-Light-N12-v12.tex) · [Source ZIP](https://github.com/Adam-Anthony-Rogers/must-light-set-the-speed-limit-for-information/releases/download/v4/Quotiens-Research-Series-Light-N12-v12.zip)
+
+A finite dispersion record constrains the parameter governing a signal front within stated Lorentz-oscillator models. The revised 22-page article also studies timing resolution near light speed. The results provide no evidence of superluminal communication.
+
+AI tools assisted with editing and computation. Independent human peer review remains outstanding.
+
+Original report published on 28 December 2026; version 1 appeared 27 December 2026. Prior files, releases, commits and priority dates are retained.
+
+<details>
+<summary>Previous edition information (archived; retained for provenance)</summary>
+
+# Must light set the speed limit for information?
+
 *A Silly Toy and a Serious Question*
 
 **Quotiens Research Series · Mathematical physics**  
@@ -55,3 +73,6 @@ Rogers, Adam Anthony (2026). *Must light set the speed limit for information?* A
 The cited book is *Principles of Recorded Analysis*, third edition, [10.5281/zenodo.25706431](https://doi.org/10.5281/zenodo.25706431).
 
 © 2026 Adam Anthony Rogers. The deposited material is available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+
+</details>
